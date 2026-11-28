@@ -81,10 +81,8 @@
       <div class="collapse navbar-collapse" id="anaMenu">
         <ul class="navbar-nav ms-auto menu-listesi">
           <li class="nav-item"><a class="nav-link menu-baglanti aktif" aria-current="page" href="index.html">Ana Sayfa</a></li>
-          <li class="nav-item"><a class="nav-link menu-baglanti" href="ozgecmis.html">Özgeçmiş</a></li>
           <li class="nav-item"><a class="nav-link menu-baglanti" href="akademik-calismalar.html">Akademik Çalışmalar</a></li>
           <li class="nav-item"><a class="nav-link menu-baglanti" href="uzmanlik-alanlari.html">Uzmanlık Alanları</a></li>
-          <li class="nav-item"><a class="nav-link menu-baglanti" href="projeler.html">Projeler</a></li>
           <li class="nav-item"><a class="nav-link menu-baglanti" href="iletisim.html">İletişim</a></li>
         </ul>
       </div>
@@ -179,8 +177,8 @@
       </div>
     </section>
 
-    <!-- ================= HAKKIMDA + SAYFALAR ================= -->
-    <section class="bolum">
+    <!-- ================= HAKKIMDA: ÖZGEÇMİŞ + SAYFALAR ================= -->
+    <section class="bolum" id="ozgecmis">
       <div class="container">
         <div class="afisli-baslik belirecek">
           <div class="afis-grubu">
@@ -189,18 +187,93 @@
             <h2 class="afis">Hakkımda</h2>
           </div>
         </div>
-        <div class="row g-4 mt-3">
-          <div class="col-md-6 col-lg-3">
-            <a href="ozgecmis.html" class="sayfa-karti egim-efekti belirecek"><span class="sayfa-karti-ikonu"><i class="bi bi-person-vcard"></i></span><h3>Özgeçmiş</h3><span class="sayfa-karti-roketi" aria-hidden="true"><i class="bi bi-rocket-takeoff-fill"></i></span></a>
+
+        <div class="row g-5 mt-1">
+          <div class="col-lg-8">
+            <h3 class="ozgecmis-alt-basligi belirecek"><i class="bi bi-briefcase-fill"></i> Akademik Görevler</h3>
+            <!-- Kaydırdıkça uçak bu çizgi boyunca aşağı iner -->
+            <div class="zaman-hatti">
+              <span class="hat-dolgusu"></span>
+              <span class="hat-ucagi"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></span>
+              <div class="zaman-ogesi belirecek">
+                <span class="zaman-noktasi"></span>
+                <div class="zaman-karti">
+                  <span class="zaman-tarihi">2022 – Günümüz</span>
+                  <h4 class="zaman-basligi">Araştırma Görevlisi</h4>
+                  <p class="zaman-kurumu">Samsun Üniversitesi, Özdemir Bayraktar Havacılık ve Uzay Bilimleri Fakültesi, Havacılık ve Uzay Mühendisliği Bölümü</p>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="ozgecmis-alt-basligi belirecek"><i class="bi bi-mortarboard-fill"></i> Eğitim</h3>
+            <div class="zaman-hatti">
+              <span class="hat-dolgusu"></span>
+              <span class="hat-ucagi"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></span>
+              <div class="zaman-ogesi belirecek">
+                <span class="zaman-noktasi"></span>
+                <div class="zaman-karti">
+                  <span class="zaman-tarihi">2024 – Devam Ediyor</span>
+                  <h4 class="zaman-basligi">Doktora</h4>
+                  <p class="zaman-kurumu">İstanbul Teknik Üniversitesi, Türkiye</p>
+                </div>
+              </div>
+              <div class="zaman-ogesi belirecek">
+                <span class="zaman-noktasi"></span>
+                <div class="zaman-karti">
+                  <span class="zaman-tarihi">2021 – 2024</span>
+                  <h4 class="zaman-basligi">Yüksek Lisans</h4>
+                  <p class="zaman-kurumu">İstanbul Teknik Üniversitesi, Lisansüstü Eğitim Enstitüsü</p>
+                </div>
+              </div>
+              <div class="zaman-ogesi belirecek">
+                <span class="zaman-noktasi"></span>
+                <div class="zaman-karti">
+                  <span class="zaman-tarihi">2017 – 2021</span>
+                  <h4 class="zaman-basligi">Lisans</h4>
+                  <p class="zaman-kurumu">Samsun Üniversitesi, Türkiye</p>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="col-md-6 col-lg-3">
+
+          <div class="col-lg-4">
+            <aside class="yan-sutun">
+              <div class="yan-kutu belirecek">
+                <h3 class="yan-kutu-basligi"><i class="bi bi-person-badge"></i> Araştırmacı Kimlikleri</h3>
+                <ul class="dil-listesi">
+                  <li><i class="bi bi-airplane-fill"></i>ORCID: <a href="https://orcid.org/0009-0008-7311-4099" target="_blank" rel="noopener">0009-0008-7311-4099</a></li>
+                  <li><i class="bi bi-airplane-fill"></i>YÖKSİS Araştırmacı ID: <a href="https://akademik.yok.gov.tr/academician-details?authorGuidId=15DB17811CA4AF22" target="_blank" rel="noopener">365019</a></li>
+                  <li><i class="bi bi-airplane-fill"></i>AVESİS: <a href="https://avesis.samsun.edu.tr/gokcen.jurnal" target="_blank" rel="noopener">avesis.samsun.edu.tr/gokcen.jurnal</a></li>
+                </ul>
+              </div>
+              <div class="yan-kutu belirecek">
+                <h3 class="yan-kutu-basligi"><i class="bi bi-tags-fill"></i> Araştırma Alanları</h3>
+                <div class="beceri-etiketleri">
+                  <span class="beceri-etiketi">Havacılık Mühendisliği</span>
+                  <span class="beceri-etiketi">Plazma Aktüatörler</span>
+                  <span class="beceri-etiketi">Akış Kontrolü</span>
+                  <span class="beceri-etiketi">Gazlar, Plazmalar ve Elektriksel Boşalmalar Fiziği</span>
+                  <span class="beceri-etiketi">Enerji</span>
+                  <span class="beceri-etiketi">Yapay Zeka</span>
+                  <span class="beceri-etiketi">Bilgisayarda Öğrenme ve Örüntü Tanıma</span>
+                  <span class="beceri-etiketi">Makina Mühendisliği</span>
+                </div>
+              </div>
+              <a href="gokcen-jurnal-ozgecmis.pdf" class="btn ana-buton ucan-ikonlu w-100" download>Özgeçmişi İndir (PDF) <i class="bi bi-download"></i></a>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Diğer sayfalara geçiş kartları -->
+        <div class="row g-4 mt-4">
+          <div class="col-md-4">
             <a href="akademik-calismalar.html" class="sayfa-karti egim-efekti belirecek"><span class="sayfa-karti-ikonu"><i class="bi bi-journal-text"></i></span><h3>Akademik Çalışmalar</h3><span class="sayfa-karti-roketi" aria-hidden="true"><i class="bi bi-rocket-takeoff-fill"></i></span></a>
           </div>
-          <div class="col-md-6 col-lg-3">
+          <div class="col-md-4">
             <a href="uzmanlik-alanlari.html" class="sayfa-karti egim-efekti belirecek"><span class="sayfa-karti-ikonu"><i class="bi bi-bullseye"></i></span><h3>Uzmanlık Alanları</h3><span class="sayfa-karti-roketi" aria-hidden="true"><i class="bi bi-rocket-takeoff-fill"></i></span></a>
           </div>
-          <div class="col-md-6 col-lg-3">
-            <a href="projeler.html" class="sayfa-karti egim-efekti belirecek"><span class="sayfa-karti-ikonu"><i class="bi bi-kanban"></i></span><h3>Projeler</h3><span class="sayfa-karti-roketi" aria-hidden="true"><i class="bi bi-rocket-takeoff-fill"></i></span></a>
+          <div class="col-md-4">
+            <a href="iletisim.html" class="sayfa-karti egim-efekti belirecek"><span class="sayfa-karti-ikonu"><i class="bi bi-envelope-paper"></i></span><h3>İletişim</h3><span class="sayfa-karti-roketi" aria-hidden="true"><i class="bi bi-rocket-takeoff-fill"></i></span></a>
           </div>
         </div>
       </div>
@@ -295,10 +368,9 @@
         <div class="col-6 col-lg-3">
           <h3 class="alt-bilgi-baslik">Sayfalar</h3>
           <ul class="alt-bilgi-listesi">
-            <li><a href="ozgecmis.html">Özgeçmiş</a></li>
+            <li><a href="index.html#ozgecmis">Özgeçmiş</a></li>
             <li><a href="akademik-calismalar.html">Akademik Çalışmalar</a></li>
             <li><a href="uzmanlik-alanlari.html">Uzmanlık Alanları</a></li>
-            <li><a href="projeler.html">Projeler</a></li>
           </ul>
         </div>
         <div class="col-6 col-lg-4">

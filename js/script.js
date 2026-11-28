@@ -313,18 +313,6 @@ function egimEfektiniBaslat() {
 }
 
 
-/* ---------------------------------------------------------------------
-   G) DERS KARTLARI
-   --------------------------------------------------------------------- */
-function dersKartlariniBagla() {
-  document.querySelectorAll('.ders-karti').forEach(function (kart) {
-    kart.addEventListener('click', function () { kart.classList.toggle('cevrildi'); });
-    kart.addEventListener('keydown', function (olay) {
-      if (olay.key === 'Enter' || olay.key === ' ') { olay.preventDefault(); kart.classList.toggle('cevrildi'); }
-    });
-  });
-}
-
 
 /* ---------------------------------------------------------------------
    H) KAĞIT UÇAK
@@ -407,10 +395,8 @@ function tiklayincaUcakKaldir() {
    --------------------------------------------------------------------- */
 const SAYFA_ADLARI = {
   'index.html': 'Ana Sayfa',
-  'ozgecmis.html': 'Özgeçmiş',
   'akademik-calismalar.html': 'Akademik Çalışmalar',
   'uzmanlik-alanlari.html': 'Uzmanlık Alanları',
-  'projeler.html': 'Projeler',
   'iletisim.html': 'İletişim'
 };
 
@@ -537,7 +523,7 @@ function ucakImleciniBaslat() {
     sonX = x; sonY = y;
 
     const hedef = olay.target;
-    imlec.classList.toggle('baglantida', !!hedef.closest('a, button, .ders-karti, .yayin-filtre-butonu'));
+    imlec.classList.toggle('baglantida', !!hedef.closest('a, button, .yayin-filtre-butonu'));
     if (hedef.closest('input, textarea, select')) imlec.classList.add('gizli');
   });
 
@@ -631,7 +617,6 @@ function sablonaOzelBaslat() {
   yuklemeEkraniniKapat();
   kariyerRotasiniBaslat();
   egimEfektiniBaslat();
-  dersKartlariniBagla();
   formUcaginiBagla();
   filtreAnimasyonunuBagla();
   tiklayincaUcakKaldir();
