@@ -42,24 +42,6 @@
     </div>
   </div>
 
-  <script>
-    try {
-      if (sessionStorage.getItem('ucusGecisi')) {
-        document.documentElement.classList.add('gecisle-geldi');
-        sessionStorage.removeItem('ucusGecisi');
-      }
-    } catch (hata) {}
-
-    (function () {
-      var tema = null;
-      try { tema = localStorage.getItem('tema'); } catch (hata) {}
-      if (tema !== 'koyu' && tema !== 'acik') {
-        tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'koyu' : 'acik';
-      }
-      document.documentElement.setAttribute('data-tema', tema);
-    })();
-  </script>
-
   <!-- ================= SAYFA GEÇİŞİ: UÇAK PENCERESİ ================= -->
   <div class="gecis-perdesi" aria-hidden="true">
     <div class="ucak-penceresi">
@@ -83,7 +65,7 @@
     <div class="container">
       <a class="navbar-brand logo" href="index.html">
         <span class="logo-ikon"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></span>
-        <span class="logo-yazi">Gökçen Jurnal<small>Havacılık ve Uzay Müh.</small></span>
+        <span class="logo-yazi">Gökçen Jurnal<small>Araştırma Görevlisi</small><small>Havacılık ve Uzay Müh.</small></span>
       </a>
       <!-- Sağdaki düğmeler: tema değiştirme + (telefonda) menü düğmesi -->
       <div class="menu-araclari order-xl-last">
@@ -144,8 +126,8 @@
           <!-- Fotoğraf ve etrafında tur atan uçak -->
           <div class="profil-alani">
             <span class="yorunge-cizgisi" aria-hidden="true"></span>
-            <!-- Profil fotoğrafı: resimler/gokcen-jurnal.jpg -->
-            <img src="resimler/gokcen-jurnal.jpg" alt="Arş. Gör. Gökçen Jurnal profil fotoğrafı" class="profil-foto">
+            <!-- Profil fotoğrafı: resimler/gokcen-jurnal.png -->
+            <img src="resimler/gokcen-jurnal.png" alt="Arş. Gör. Gökçen Jurnal profil fotoğrafı" class="profil-foto">
             <div class="yorungedeki-ucak" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></div>
           </div>
         </div>
@@ -302,7 +284,7 @@
         <div class="col-lg-5">
           <a class="logo" href="index.html">
             <span class="logo-ikon"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></span>
-            <span class="logo-yazi">Gökçen Jurnal<small>Havacılık ve Uzay Müh.</small></span>
+            <span class="logo-yazi">Gökçen Jurnal<small>Araştırma Görevlisi</small><small>Havacılık ve Uzay Müh.</small></span>
           </a>
           <p class="alt-bilgi-yazi mt-3">Araştırma Görevlisi Gökçen Jurnal · Samsun Üniversitesi, Özdemir Bayraktar Havacılık ve Uzay Bilimleri Fakültesi, Havacılık ve Uzay Mühendisliği Bölümü</p>
         </div>

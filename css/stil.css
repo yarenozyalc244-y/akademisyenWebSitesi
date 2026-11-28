@@ -104,6 +104,7 @@ svg use { pointer-events: none; }
 .logo:hover .logo-ikon svg { transform: rotate(325deg); }
 .logo-yazi { font-weight: 700; color: var(--beyaz); line-height: 1.1; font-size: 1.1rem; transition: var(--gecis); }
 .logo-yazi small { display: block; font-size: 0.72rem; font-weight: 400; opacity: 0.85; }
+.logo-yazi small:first-of-type { margin-top: 2px; font-weight: 600; opacity: 0.95; }
 .kaydirildi .logo-yazi { color: var(--baslik-rengi); }
 
 .menu-baglanti {
@@ -413,6 +414,13 @@ svg use { pointer-events: none; }
   transition: transform 0.25s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 }
 .yayin-karti:hover { box-shadow: var(--golge-buyuk); border-top-color: var(--ana-renk); }
+.yayin-karti { overflow: hidden; }
+/* Kartın üstündeki çizim: kartın kenarlarına kadar uzanır */
+.yayin-gorseli { margin: -26px -26px 18px; overflow: hidden; background-color: var(--gece-laciverti); }
+.yayin-gorseli img,
+.uzmanlik-gorseli img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; transition: transform 0.6s ease; }
+.yayin-karti:hover .yayin-gorseli img,
+.uzmanlik-karti:hover .uzmanlik-gorseli img { transform: scale(1.06); }
 .yayin-ust-bilgi { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
 .yayin-ikonu { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background-color: var(--yumusak-zemin); color: var(--ana-renk); font-size: 1.15rem; }
 .yayin-turu { padding: 3px 12px; border-radius: 50px; font-size: 0.78rem; font-weight: 700; color: var(--beyaz); }
@@ -573,6 +581,10 @@ svg use { pointer-events: none; }
   transition: transform 0.25s ease, box-shadow 0.35s ease, opacity 0.8s ease;
 }
 .uzmanlik-karti:hover { box-shadow: var(--golge-buyuk); }
+.uzmanlik-karti { overflow: hidden; }
+/* Kartın üstündeki çizim; ikon çizimin alt kenarına biner */
+.uzmanlik-gorseli { margin: -30px -28px 0; overflow: hidden; background-color: var(--gece-laciverti); }
+.uzmanlik-gorseli + .uzmanlik-ikonu { position: relative; margin-top: -34px; border: 4px solid var(--kart-zemini); }
 .uzmanlik-ikonu {
   width: 68px; height: 68px;
   display: grid; place-items: center;
@@ -622,6 +634,28 @@ svg use { pointer-events: none; }
 @keyframes dersUcagi { 50% { transform: translate(-14px, -10px); } }
 .ders-ipucu { font-size: 0.85rem; opacity: 0.85; }
 .ders-arka { background-color: var(--kart-zemini); transform: rotateY(180deg); }
+
+/* Fotoğraflı proje kartları: fotoğraf arka planda, üstünde lacivert renk katmanı */
+.ders-on.fotolu { background: var(--gece-laciverti); }
+.proje-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.proje-foto.yakinlastir { transform: scale(1.7); transform-origin: 58% 56%; }
+.ders-on.fotolu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(170deg, rgba(10, 31, 68, 0.35) 0%, rgba(11, 60, 140, 0.45) 45%, rgba(10, 31, 68, 0.92) 100%);
+}
+.ders-on.fotolu .ders-on-ucagi { z-index: 1; }
+.ders-on.fotolu .ders-kodu,
+.ders-on.fotolu .ders-adi,
+.ders-on.fotolu .ders-ipucu { position: relative; z-index: 2; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); }
+.ders-on.fotolu .ders-kodu { background-color: rgba(10, 31, 68, 0.55); backdrop-filter: blur(4px); text-shadow: none; }
+.proje-karti .ders-arka .ders-adi { font-size: 1.05rem; line-height: 1.35; }
+.proje-karti .ders-bilgileri span { font-size: 0.8rem; }
+
+/* Fotoğraf kaynakları satırı */
+.atif-satiri { margin: 28px 0 0; font-size: 0.8rem; line-height: 1.6; opacity: 0.75; }
 .ders-arka .ders-adi { font-size: 1.15rem; }
 .ders-aciklamasi { font-size: 0.95rem; flex-grow: 1; }
 .ders-bilgileri { display: flex; flex-wrap: wrap; gap: 8px; }

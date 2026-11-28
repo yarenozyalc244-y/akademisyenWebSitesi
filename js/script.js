@@ -410,7 +410,7 @@ const SAYFA_ADLARI = {
   'ozgecmis.html': 'Özgeçmiş',
   'akademik-calismalar.html': 'Akademik Çalışmalar',
   'uzmanlik-alanlari.html': 'Uzmanlık Alanları',
-  'dersler.html': 'Dersler',
+  'projeler.html': 'Projeler',
   'iletisim.html': 'İletişim'
 };
 
