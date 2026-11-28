@@ -157,19 +157,24 @@
             <h2 class="afis">Kariyer Rotam</h2>
           </div>
         </div>
-        <p class="afis-aciklamasi belirecek">Sayfayı kaydırdıkça uçak rotada ilerler</p>
-        <svg class="rota-cizimi" viewBox="0 0 1000 320" role="img" aria-label="2017 lisanstan 2024 doktoraya kariyer rotası">
+        <svg class="rota-cizimi" viewBox="0 -40 1000 380" role="img" aria-label="Kariyer rotası: 2017–2021 lisans, 2021–2024 yüksek lisans, 2022'den bu yana araştırma görevlisi, 2024'ten bu yana doktora; 2026 itibarıyla doktora devam ediyor">
           <path class="rota-yolu-zemin" d="M 40 250 C 200 250, 220 90, 370 110 S 580 270, 700 190 S 880 50, 960 70"/>
           <path class="rota-yolu-dolu" d="M 40 250 C 200 250, 220 90, 370 110 S 580 270, 700 190 S 880 50, 960 70"/>
-          <g class="rota-duragi" data-oran="0.02"><circle r="10"/><text y="40" text-anchor="start">2017 · Lisans</text></g>
-          <g class="rota-duragi" data-oran="0.34"><circle r="10"/><text y="-24" text-anchor="middle">2021 · Yüksek Lisans</text></g>
-          <g class="rota-duragi" data-oran="0.66"><circle r="10"/><text y="42" text-anchor="middle">2022 · Araştırma Görevlisi</text></g>
-          <g class="rota-duragi" data-oran="0.98"><circle r="10"/><text y="42" text-anchor="end">2024 · Doktora</text></g>
+          <!-- Her durakta: yıl aralığı + görev/derece ve kurum -->
+          <g class="rota-duragi" data-oran="0.02"><circle r="10"/><text y="44" text-anchor="start"><tspan x="-12" class="rota-yili">2017 – 2021</tspan><tspan x="-12" dy="21" class="rota-detayi">Lisans · Samsun Üniversitesi</tspan></text></g>
+          <g class="rota-duragi" data-oran="0.26"><circle r="10"/><text y="-50" text-anchor="middle"><tspan x="0" class="rota-yili">2021 – 2024</tspan><tspan x="0" dy="21" class="rota-detayi">Yüksek Lisans · İTÜ</tspan></text></g>
+          <g class="rota-duragi" data-oran="0.47"><circle r="10"/><text y="-70" text-anchor="start"><tspan x="2" class="rota-yili">2022 – Günümüz</tspan><tspan x="2" dy="21" class="rota-detayi">Araştırma Görevlisi · Samsun Üniversitesi</tspan></text></g>
+          <g class="rota-duragi" data-oran="0.70"><circle r="10"/><text y="46" text-anchor="middle"><tspan x="0" class="rota-yili">2024 – Devam ediyor</tspan><tspan x="0" dy="21" class="rota-detayi">Doktora · İTÜ</tspan></text></g>
+          <g class="rota-duragi rota-simdi" data-oran="0.98"><circle r="10"/><text y="-52" text-anchor="end"><tspan x="12" class="rota-yili">2026 · Şu an</tspan><tspan x="12" dy="21" class="rota-detayi">Doktora sürüyor</tspan></text></g>
           <g class="rota-ucagi"><use href="#jet-sekli" x="-28" y="-28" width="56" height="56"/></g>
         </svg>
         <!-- Telefonda rota yazıları küçük kalacağı için liste olarak da gösterilir -->
         <ul class="rota-listesi d-md-none">
-          <li><b>2017</b> Lisans</li><li><b>2021</b> Yüksek Lisans</li><li><b>2022</b> Araştırma Görevlisi</li><li><b>2024</b> Doktora</li>
+          <li><b>2017 – 2021</b> Lisans · Samsun Üniversitesi</li>
+          <li><b>2021 – 2024</b> Yüksek Lisans · İTÜ</li>
+          <li><b>2022 – Günümüz</b> Araştırma Görevlisi · Samsun Üniversitesi</li>
+          <li><b>2024 – Devam ediyor</b> Doktora · İTÜ</li>
+          <li class="rota-simdi"><b>2026</b> Doktora sürüyor</li>
         </ul>
       </div>
     </section>

@@ -334,10 +334,20 @@ svg use { pointer-events: none; }
 .rota-duragi text { fill: rgba(219, 234, 254, 0.55); font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 600; transition: var(--gecis); }
 .rota-duragi.ulasildi circle { fill: var(--acik-gok); stroke: var(--beyaz); }
 .rota-duragi.ulasildi text { fill: var(--beyaz); }
+.rota-duragi .rota-yili { font-size: 18px; font-weight: 700; }
+.rota-duragi .rota-detayi { font-size: 14px; font-weight: 400; }
+.rota-duragi.ulasildi .rota-yili { fill: var(--acik-gok); }
+/* "Şu an" durağı: devam eden doktorayı göstermek için nabız gibi atan halka */
+.rota-simdi circle { animation: rotaNabzi 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes rotaNabzi {
+  0%, 100% { stroke-width: 3; stroke-opacity: 1; }
+  50% { stroke-width: 12; stroke-opacity: 0.35; }
+}
 .rota-ucagi { color: var(--beyaz); filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8)); }
-.rota-listesi { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rota-listesi { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: 1fr; gap: 8px; }
 .rota-listesi li { padding: 8px 12px; border-radius: 12px; background-color: rgba(255, 255, 255, 0.06); }
 .rota-listesi b { color: var(--acik-gok); margin-right: 6px; }
+.rota-listesi .rota-simdi { border: 1px dashed rgba(147, 197, 253, 0.5); }
 
 /* ---------- 10) PANKART ÇEKEN UÇAKLI BAŞLIKLAR ---------- */
 .afisli-baslik.belirecek { opacity: 1; transform: none; }
