@@ -780,6 +780,18 @@ svg use { pointer-events: none; }
 .alt-bilgi-listesi li { margin-bottom: 8px; word-break: break-word; }
 .alt-bilgi-listesi a { color: #b8cce4; }
 .alt-bilgi-listesi a:hover { color: var(--beyaz); padding-left: 6px; }
+/* Footer'daki akademik profil logoları (iletişim sayfasındakilerle aynı) */
+.alt-bilgi-profilleri { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.alt-bilgi-profilleri a {
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(147, 197, 253, 0.25);
+  color: var(--acik-gok);
+  font-size: 1.1rem;
+}
+.alt-bilgi-profilleri a:hover { background-color: var(--ana-renk); border-color: var(--ana-renk); color: var(--beyaz); transform: translateY(-4px) rotate(-10deg); }
 .alt-bilgi-alt { border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 34px; padding: 22px 0; text-align: center; font-size: 0.88rem; }
 
 /* ---------- 20) YUKARI ÇIK BUTONU (uçak gibi havalanır) ---------- */
