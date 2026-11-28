@@ -459,6 +459,12 @@ svg use { pointer-events: none; }
 .yayin-basligi { font-size: 1.1rem; line-height: 1.45; }
 .yayin-yazarlari, .yayin-yeri { margin: 0; font-size: 0.92rem; }
 .yayin-yeri { color: var(--gok-mavisi); font-style: italic; }
+/* Bildiri bağlantıları: başlık ve "Bildiriye git" butonu AVESİS yayın sayfasına gider */
+.yayin-baslik-baglantisi { color: inherit; }
+.yayin-baslik-baglantisi:hover { color: var(--ana-renk); text-decoration: underline; text-underline-offset: 3px; }
+.yayin-baglantisi { display: inline-block; margin-top: 14px; padding: 7px 16px; border-radius: 50px; background-color: var(--yumusak-zemin); color: var(--ana-renk); font-weight: 600; font-size: 0.86rem; }
+.yayin-baglantisi:hover { background-color: var(--ana-renk); color: var(--beyaz); }
+.yayin-baglantisi i { margin-left: 4px; }
 
 .ucarak-gel { animation: ucarakGel 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes ucarakGel {
@@ -1102,6 +1108,9 @@ html.ucak-imlec-acik iframe { cursor: auto !important; }
 [data-tema="koyu"] .harita { filter: invert(90%) hue-rotate(180deg) saturate(0.6) brightness(0.95); }
 [data-tema="koyu"] .harita-baglantisi { color: #8ab8ff; }
 [data-tema="koyu"] .harita-baglantisi:hover { color: var(--beyaz); }
+[data-tema="koyu"] .yayin-baglantisi { color: #8ab8ff; }
+[data-tema="koyu"] .yayin-baglantisi:hover { color: var(--beyaz); }
+[data-tema="koyu"] .yayin-baslik-baglantisi:hover { color: #8ab8ff; }
 
 [data-tema="koyu"] .ucak-penceresi {
   box-shadow:
@@ -1115,7 +1124,7 @@ html.ucak-imlec-acik iframe { cursor: auto !important; }
 [data-tema="koyu"] .pencere-storu { background: repeating-linear-gradient(180deg, #2c3d5c 0 16px, #233250 16px 18px); }
 [data-tema="koyu"] .pencere-storu::after { background-color: #4a6290; }
 
-[data-tema="koyu"] main a:not(.btn):not(.sayfa-karti):not(.profil-baglantisi):not(.harita-baglantisi),
+[data-tema="koyu"] main a:not(.btn):not(.sayfa-karti):not(.profil-baglantisi):not(.harita-baglantisi):not(.yayin-baglantisi):not(.yayin-baslik-baglantisi),
 [data-tema="koyu"] .ozgecmis-alt-basligi i,
 [data-tema="koyu"] .zaman-danismani i,
 [data-tema="koyu"] .zaman-tarihi,
