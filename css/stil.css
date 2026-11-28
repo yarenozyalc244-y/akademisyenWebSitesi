@@ -241,9 +241,7 @@ svg use { pointer-events: none; }
   border-radius: 50%;
   border: 6px solid rgba(255, 255, 255, 0.95);
   box-shadow: var(--golge-buyuk);
-  animation: hafifSalinim 5s ease-in-out infinite;
 }
-@keyframes hafifSalinim { 50% { transform: translateY(-10px); } }
 .yorunge-cizgisi { position: absolute; inset: 3%; border-radius: 50%; border: 2px dashed rgba(255, 255, 255, 0.45); }
 .yorungedeki-ucak { position: absolute; inset: 3%; animation: donme 7s linear infinite; pointer-events: none; }
 .yorungedeki-ucak::before {
