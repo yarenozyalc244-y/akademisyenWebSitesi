@@ -1,0 +1,647 @@
+/* =====================================================================
+   betik.js — Sitenin JavaScript dosyası
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1) ÜST MENÜ
+   --------------------------------------------------------------------- */
+function menuyuKucult() {
+  const menu = document.querySelector('.ust-menu');
+  if (!menu) return;
+  menu.classList.toggle('kaydirildi', window.scrollY > 50);
+}
+
+
+/* ---------------------------------------------------------------------
+   2) YUKARI ÇIK BUTONU
+   --------------------------------------------------------------------- */
+function yukariButonunuAyarla() {
+  const buton = document.querySelector('.yukari-cik-butonu');
+  if (!buton) return;
+  buton.classList.toggle('gorunur', window.scrollY > 300);
+}
+
+function yukariCik() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+
+/* ---------------------------------------------------------------------
+   3) BELİRME ANİMASYONU
+   --------------------------------------------------------------------- */
+function belirmeAnimasyonunuBaslat() {
+  const ogeler = document.querySelectorAll('.belirecek');
+
+  if (!('IntersectionObserver' in window)) {
+    ogeler.forEach(function (oge) { oge.classList.add('gorunur'); });
+    return;
+  }
+
+  const gozlemci = new IntersectionObserver(function (girdiler) {
+    girdiler.forEach(function (girdi) {
+      if (girdi.isIntersecting) {
+        girdi.target.classList.add('gorunur');
+        gozlemci.unobserve(girdi.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  ogeler.forEach(function (oge) { gozlemci.observe(oge); });
+}
+
+
+/* ---------------------------------------------------------------------
+   4) AKADEMİK ÇALIŞMALAR FİLTRESİ
+   --------------------------------------------------------------------- */
+function yayinlariFiltrele() {
+  const aktifButon = document.querySelector('.yayin-filtre-butonu.aktif');
+  const secilenTur = aktifButon ? aktifButon.dataset.tur : 'hepsi';
+
+  const aramaKutusu = document.querySelector('.yayin-arama-kutusu');
+  const arananKelime = aramaKutusu ? aramaKutusu.value.trim().toLocaleLowerCase('tr') : '';
+
+  let gorunenSayisi = 0;
+
+  document.querySelectorAll('.yayin-ogesi').forEach(function (yayin) {
+    const turUyuyor = secilenTur === 'hepsi' || yayin.dataset.tur === secilenTur;
+    const metinUyuyor = yayin.textContent.toLocaleLowerCase('tr').includes(arananKelime);
+    const gosterilsin = turUyuyor && metinUyuyor;
+
+    yayin.classList.toggle('d-none', !gosterilsin);
+    if (gosterilsin) gorunenSayisi++;
+  });
+
+  const sonucYok = document.querySelector('.sonuc-yok-mesaji');
+  if (sonucYok) sonucYok.classList.toggle('d-none', gorunenSayisi > 0);
+
+  const sonucSayisi = document.querySelector('.sonuc-sayisi');
+  if (sonucSayisi) sonucSayisi.textContent = gorunenSayisi;
+}
+
+function yayinFiltreleriniBagla() {
+  const butonlar = document.querySelectorAll('.yayin-filtre-butonu');
+
+  butonlar.forEach(function (buton) {
+    buton.addEventListener('click', function () {
+      butonlar.forEach(function (b) { b.classList.remove('aktif'); });
+      buton.classList.add('aktif');
+      yayinlariFiltrele();
+    });
+  });
+
+  const aramaKutusu = document.querySelector('.yayin-arama-kutusu');
+  if (aramaKutusu) aramaKutusu.addEventListener('input', yayinlariFiltrele);
+}
+
+
+/* ---------------------------------------------------------------------
+   5) İLETİŞİM FORMU DOĞRULAMA
+   --------------------------------------------------------------------- */
+function formuDogrula() {
+  const form = document.querySelector('.iletisim-formu');
+  if (!form) return;
+
+  form.addEventListener('submit', function (olay) {
+    olay.preventDefault();
+
+    const basariMesaji = document.querySelector('.form-basari-mesaji');
+
+    if (!form.checkValidity()) {
+      form.classList.add('was-validated');
+      if (basariMesaji) basariMesaji.classList.add('d-none');
+      return;
+    }
+
+    if (basariMesaji) basariMesaji.classList.remove('d-none');
+    form.reset();
+    form.classList.remove('was-validated');
+  });
+}
+
+
+/* ---------------------------------------------------------------------
+   6) SAYAÇ ANİMASYONU
+   --------------------------------------------------------------------- */
+function sayaciCalistir(oge) {
+  const hedef = parseInt(oge.dataset.hedef, 10) || 0;
+  const sure = 1500;
+  const baslangic = performance.now();
+
+  function adim(simdi) {
+    const ilerleme = Math.min((simdi - baslangic) / sure, 1);
+    oge.textContent = Math.floor(ilerleme * hedef);
+    if (ilerleme < 1) requestAnimationFrame(adim);
+    else oge.textContent = hedef;
+  }
+  requestAnimationFrame(adim);
+}
+
+function sayaclariBaslat() {
+  const sayaclar = document.querySelectorAll('.sayac');
+  if (!sayaclar.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    sayaclar.forEach(function (s) { s.textContent = s.dataset.hedef; });
+    return;
+  }
+
+  const gozlemci = new IntersectionObserver(function (girdiler) {
+    girdiler.forEach(function (girdi) {
+      if (girdi.isIntersecting) {
+        sayaciCalistir(girdi.target);
+        gozlemci.unobserve(girdi.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  sayaclar.forEach(function (s) { gozlemci.observe(s); });
+}
+
+
+/* ---------------------------------------------------------------------
+   7) ALT BİLGİDEKİ YIL
+   --------------------------------------------------------------------- */
+function yiliYaz() {
+  document.querySelectorAll('.guncel-yil').forEach(function (oge) {
+    oge.textContent = new Date().getFullYear();
+  });
+}
+
+
+/* ---------------------------------------------------------------------
+   SAYFA YÜKLENİNCE her şeyi başlat
+   --------------------------------------------------------------------- */
+document.addEventListener('DOMContentLoaded', function () {
+  menuyuKucult();
+  yukariButonunuAyarla();
+  belirmeAnimasyonunuBaslat();
+  yayinFiltreleriniBagla();
+  formuDogrula();
+  sayaclariBaslat();
+  yiliYaz();
+
+  const yukariButonu = document.querySelector('.yukari-cik-butonu');
+  if (yukariButonu) yukariButonu.addEventListener('click', yukariCik);
+
+  if (typeof sablonaOzelBaslat === 'function') sablonaOzelBaslat();
+});
+
+window.addEventListener('scroll', function () {
+  menuyuKucult();
+  yukariButonunuAyarla();
+});
+
+
+/* =====================================================================
+   ŞABLONA ÖZEL KOD — 5. Şablon "Hava Gösterisi"
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   A) AÇILIŞ EKRANI
+   --------------------------------------------------------------------- */
+function yuklemeEkraniniKapat() {
+  const ekran = document.querySelector('.yukleme-ekrani');
+  if (!ekran) return;
+  const kapat = function () { ekran.classList.add('kapandi'); };
+  window.addEventListener('load', function () { setTimeout(kapat, 1300); });
+  setTimeout(kapat, 3500);
+}
+
+
+/* ---------------------------------------------------------------------
+   B) EN ÜSTTEKİ İLERLEME ÇUBUĞU
+   --------------------------------------------------------------------- */
+function kaydirmaCubugunuGuncelle() {
+  const ilerleme = document.querySelector('.kaydirma-ilerlemesi');
+  if (!ilerleme) return;
+  const toplam = document.documentElement.scrollHeight - window.innerHeight;
+  const oran = toplam > 0 ? window.scrollY / toplam : 0;
+  ilerleme.style.width = (oran * 100) + '%';
+}
+
+
+/* ---------------------------------------------------------------------
+   C) DAĞ KATMANLARI
+   --------------------------------------------------------------------- */
+function daglariKaydir() {
+  const kaydirma = window.scrollY;
+  if (kaydirma > window.innerHeight) return;
+  const hizlar = { 'dag-uzak': 0.25, 'dag-orta': 0.15, 'dag-yakin': 0.05 };
+  Object.keys(hizlar).forEach(function (sinif) {
+    const dag = document.querySelector('.' + sinif);
+    if (dag) dag.style.transform = 'translateY(' + (kaydirma * hizlar[sinif]) + 'px)';
+  });
+}
+
+
+/* ---------------------------------------------------------------------
+   D) KARİYER ROTASI
+   --------------------------------------------------------------------- */
+function kariyerRotasiniBaslat() {
+  const cizim = document.querySelector('.rota-cizimi');
+  if (!cizim) return;
+
+  const yol = cizim.querySelector('.rota-yolu-dolu');
+  const ucak = cizim.querySelector('.rota-ucagi');
+  const duraklar = cizim.querySelectorAll('.rota-duragi');
+  const uzunluk = yol.getTotalLength();
+
+  yol.style.strokeDasharray = uzunluk;
+  yol.style.strokeDashoffset = uzunluk;
+
+  duraklar.forEach(function (durak) {
+    const nokta = yol.getPointAtLength(uzunluk * parseFloat(durak.dataset.oran));
+    durak.setAttribute('transform', 'translate(' + nokta.x + ' ' + nokta.y + ')');
+  });
+
+  function guncelle() {
+    const kutu = cizim.getBoundingClientRect();
+    let oran = (window.innerHeight * 0.85 - kutu.top) / (kutu.height + window.innerHeight * 0.35);
+    oran = Math.max(0, Math.min(1, oran));
+
+    const mesafe = uzunluk * oran;
+    yol.style.strokeDashoffset = uzunluk - mesafe;
+
+    const once = yol.getPointAtLength(Math.max(mesafe - 1, 0));
+    const sonra = yol.getPointAtLength(Math.min(mesafe + 1, uzunluk));
+    const nokta = yol.getPointAtLength(mesafe);
+    const aci = Math.atan2(sonra.y - once.y, sonra.x - once.x) * 180 / Math.PI;
+    ucak.setAttribute('transform', 'translate(' + nokta.x + ' ' + nokta.y + ') rotate(' + aci + ')');
+
+    duraklar.forEach(function (durak) {
+      durak.classList.toggle('ulasildi', oran >= parseFloat(durak.dataset.oran) - 0.01);
+    });
+  }
+
+  guncelle();
+  window.addEventListener('scroll', guncelle);
+  window.addEventListener('resize', guncelle);
+}
+
+
+/* ---------------------------------------------------------------------
+   E) ÖZGEÇMİŞ ÇİZGİSİ
+   --------------------------------------------------------------------- */
+function zamanHattiniGuncelle() {
+  document.querySelectorAll('.zaman-hatti').forEach(function (hat) {
+    const kutu = hat.getBoundingClientRect();
+    let oran = (window.innerHeight * 0.6 - kutu.top) / kutu.height;
+    oran = Math.max(0, Math.min(1, oran));
+    hat.querySelector('.hat-ucagi').style.top = (oran * 100) + '%';
+    hat.querySelector('.hat-dolgusu').style.height = (oran * 100) + '%';
+  });
+}
+
+
+/* ---------------------------------------------------------------------
+   F) EĞİM EFEKTİ
+   --------------------------------------------------------------------- */
+function egimEfektiniBaslat() {
+  if (!window.matchMedia('(hover: hover)').matches) return;
+
+  document.querySelectorAll('.egim-efekti').forEach(function (kart) {
+    kart.addEventListener('mousemove', function (olay) {
+      const kutu = kart.getBoundingClientRect();
+      const x = (olay.clientX - kutu.left) / kutu.width - 0.5;
+      const y = (olay.clientY - kutu.top) / kutu.height - 0.5;
+      kart.style.transform = 'perspective(800px) rotateX(' + (-y * 10) + 'deg) rotateY(' + (x * 10) + 'deg) translateY(-6px)';
+    });
+    kart.addEventListener('mouseleave', function () { kart.style.transform = ''; });
+  });
+}
+
+
+/* ---------------------------------------------------------------------
+   G) DERS KARTLARI
+   --------------------------------------------------------------------- */
+function dersKartlariniBagla() {
+  document.querySelectorAll('.ders-karti').forEach(function (kart) {
+    kart.addEventListener('click', function () { kart.classList.toggle('cevrildi'); });
+    kart.addEventListener('keydown', function (olay) {
+      if (olay.key === 'Enter' || olay.key === ' ') { olay.preventDefault(); kart.classList.toggle('cevrildi'); }
+    });
+  });
+}
+
+
+/* ---------------------------------------------------------------------
+   H) KAĞIT UÇAK
+   --------------------------------------------------------------------- */
+function kagitUcakGonder(baslangicOgesi) {
+  const kutu = baslangicOgesi.getBoundingClientRect();
+  const kagitUcak = document.createElement('i');
+  kagitUcak.className = 'bi bi-send-fill ucan-kagit-ucak';
+  kagitUcak.style.left = (kutu.left + kutu.width / 2) + 'px';
+  kagitUcak.style.top = (kutu.top + kutu.height / 2) + 'px';
+  document.body.appendChild(kagitUcak);
+
+  const animasyon = kagitUcak.animate([
+    { transform: 'translate(-50%, -50%) rotate(0deg) scale(1)', opacity: 1 },
+    { transform: 'translate(80px, -40px) rotate(-10deg) scale(1.6)', opacity: 1, offset: 0.25 },
+    { transform: 'translate(-40px, -180px) rotate(-60deg) scale(1.3)', opacity: 1, offset: 0.55 },
+    { transform: 'translate(70vw, -80vh) rotate(-30deg) scale(0.5)', opacity: 0 }
+  ], { duration: 2200, easing: 'ease-in-out' });
+  animasyon.onfinish = function () { kagitUcak.remove(); };
+}
+
+function formUcaginiBagla() {
+  const form = document.querySelector('.iletisim-formu');
+  if (!form) return;
+  form.addEventListener('submit', function () {
+    const basari = document.querySelector('.form-basari-mesaji');
+    if (basari && !basari.classList.contains('d-none')) {
+      kagitUcakGonder(form.querySelector('button[type="submit"]'));
+    }
+  });
+}
+
+
+/* ---------------------------------------------------------------------
+   I) FİLTRE ANİMASYONU
+   --------------------------------------------------------------------- */
+function filtreAnimasyonunuBagla() {
+  document.querySelectorAll('.yayin-filtre-butonu').forEach(function (buton) {
+    buton.addEventListener('click', function () {
+      document.querySelectorAll('.yayin-ogesi:not(.d-none)').forEach(function (oge, sira) {
+        oge.classList.remove('ucarak-gel');
+        void oge.offsetWidth;
+        oge.style.animationDelay = (sira * 0.08) + 's';
+        oge.classList.add('ucarak-gel');
+      });
+    });
+  });
+}
+
+
+/* ---------------------------------------------------------------------
+   J) GÖKYÜZÜNE TIKLA
+   --------------------------------------------------------------------- */
+function tiklayincaUcakKaldir() {
+  const gokyuzu = document.querySelector('.karsilama-alani');
+  if (!gokyuzu) return;
+
+  gokyuzu.addEventListener('click', function (olay) {
+    if (olay.target.closest('a, button, img')) return;
+    const kutu = gokyuzu.getBoundingClientRect();
+    const ucak = document.createElement('div');
+    ucak.className = 'tiklama-ucagi';
+    ucak.innerHTML = '<span class="duman"></span><svg viewBox="0 0 64 64"><use href="#jet-sekli"></use></svg>';
+    ucak.style.left = (olay.clientX - kutu.left - 200) + 'px';
+    ucak.style.top = (olay.clientY - kutu.top - 18) + 'px';
+    gokyuzu.appendChild(ucak);
+
+    const animasyon = ucak.animate([
+      { transform: 'translate(0, 0) rotate(0deg) scale(0.4)', opacity: 0 },
+      { transform: 'translate(40px, -10px) rotate(-8deg) scale(1)', opacity: 1, offset: 0.15 },
+      { transform: 'translate(110vw, -300px) rotate(-14deg) scale(0.7)', opacity: 1 }
+    ], { duration: 3200, easing: 'ease-in' });
+    animasyon.onfinish = function () { ucak.remove(); };
+  });
+}
+
+
+/* ---------------------------------------------------------------------
+   K) SAYFALAR ARASI GEÇİŞ ANİMASYONU: "UÇAK PENCERESİ"
+   --------------------------------------------------------------------- */
+const SAYFA_ADLARI = {
+  'index.html': 'Ana Sayfa',
+  'ozgecmis.html': 'Özgeçmiş',
+  'akademik-calismalar.html': 'Akademik Çalışmalar',
+  'uzmanlik-alanlari.html': 'Uzmanlık Alanları',
+  'dersler.html': 'Dersler',
+  'iletisim.html': 'İletişim'
+};
+
+function sayfaGecisleriniBaslat() {
+  const perde = document.querySelector('.gecis-perdesi');
+  if (!perde) return;
+  const yazi = perde.querySelector('.gecis-yazisi');
+  const pencere = perde.querySelector('.ucak-penceresi');
+  const kok = document.documentElement;
+
+  if (kok.classList.contains('gecisle-geldi')) {
+    const acilisEkrani = document.querySelector('.yukleme-ekrani');
+    if (acilisEkrani) acilisEkrani.classList.add('kapandi', 'aninda');
+
+    const buSayfa = window.location.pathname.split('/').pop() || 'index.html';
+    yazi.textContent = (SAYFA_ADLARI[buSayfa] || '') + ' — iniş yapıldı';
+
+    requestAnimationFrame(function () { perde.classList.add('giris'); });
+
+    let temizlendi = false;
+    const temizle = function () {
+      if (temizlendi) return;
+      temizlendi = true;
+      kok.classList.remove('gecisle-geldi');
+      perde.classList.remove('giris');
+    };
+    pencere.addEventListener('animationend', function (olay) {
+      if (olay.target === pencere) temizle();
+    });
+    setTimeout(temizle, 1450);
+  }
+
+  document.addEventListener('click', function (olay) {
+    const baglanti = olay.target.closest('a[href]');
+    if (!baglanti) return;
+    const adres = baglanti.getAttribute('href');
+
+    if (!SAYFA_ADLARI[adres] || baglanti.target === '_blank' ||
+        olay.ctrlKey || olay.metaKey || olay.shiftKey || olay.button !== 0) return;
+
+    olay.preventDefault();
+    yazi.textContent = SAYFA_ADLARI[adres] + ' sayfasına uçuluyor…';
+    perde.classList.remove('giris');
+    perde.classList.add('cikis');
+    try { sessionStorage.setItem('ucusGecisi', '1'); } catch (hata) {}
+
+    setTimeout(function () { window.location.href = adres; }, 1050);
+  });
+
+  window.addEventListener('pageshow', function (olay) {
+    if (olay.persisted) {
+      perde.classList.remove('cikis', 'giris');
+      kok.classList.remove('gecisle-geldi');
+    }
+  });
+}
+
+
+/* ---------------------------------------------------------------------
+   L) MOBİL MENÜ
+   --------------------------------------------------------------------- */
+function mobilMenuyuDuzenle() {
+  const ustMenu = document.querySelector('.ust-menu');
+  const menuKutusu = document.getElementById('anaMenu');
+  if (!ustMenu || !menuKutusu || typeof bootstrap === 'undefined') return;
+
+  const menuyuKapat = function () {
+    if (menuKutusu.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(menuKutusu).hide();
+  };
+
+  menuKutusu.addEventListener('show.bs.collapse', function () { ustMenu.classList.add('menu-acik'); });
+  menuKutusu.addEventListener('hidden.bs.collapse', function () { ustMenu.classList.remove('menu-acik'); });
+
+  document.addEventListener('click', function (olay) {
+    if (!olay.target.closest('.ust-menu')) menuyuKapat();
+  });
+  document.addEventListener('keydown', function (olay) {
+    if (olay.key === 'Escape') menuyuKapat();
+  });
+}
+
+
+/* ---------------------------------------------------------------------
+   M) UÇAK İMLEÇ
+   --------------------------------------------------------------------- */
+function ucakImleciniBaslat() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  const imlec = document.createElement('div');
+  imlec.className = 'ucak-imleci gizli';
+  imlec.innerHTML = '<svg viewBox="0 0 64 64"><use href="#jet-sekli"></use></svg>';
+  document.body.appendChild(imlec);
+  document.documentElement.classList.add('ucak-imlec-acik');
+
+  let x = -100, y = -100;
+  let hedefAci = -135;
+  let aci = -135;
+  let sonDumanZamani = 0;
+  let sonX = null, sonY = null;
+
+  document.addEventListener('mousemove', function (olay) {
+    x = olay.clientX;
+    y = olay.clientY;
+    imlec.classList.remove('gizli');
+
+    if (sonX !== null) {
+      const dx = x - sonX, dy = y - sonY;
+      if (Math.abs(dx) + Math.abs(dy) > 3) {
+        hedefAci = Math.atan2(dy, dx) * 180 / Math.PI;
+
+        const simdi = performance.now();
+        if (simdi - sonDumanZamani > 30) {
+          sonDumanZamani = simdi;
+          const radyan = aci * Math.PI / 180;
+          const duman = document.createElement('span');
+          duman.className = 'imlec-dumani';
+          duman.style.left = (x - Math.cos(radyan) * 30) + 'px';
+          duman.style.top = (y - Math.sin(radyan) * 30) + 'px';
+          document.body.appendChild(duman);
+          setTimeout(function () { duman.remove(); }, 700);
+        }
+      }
+    }
+    sonX = x; sonY = y;
+
+    const hedef = olay.target;
+    imlec.classList.toggle('baglantida', !!hedef.closest('a, button, .ders-karti, .yayin-filtre-butonu'));
+    if (hedef.closest('input, textarea, select')) imlec.classList.add('gizli');
+  });
+
+  document.addEventListener('mouseout', function (olay) {
+    if (!olay.relatedTarget || olay.relatedTarget.tagName === 'IFRAME') imlec.classList.add('gizli');
+  });
+
+  document.addEventListener('mousedown', function () { imlec.classList.add('tiklandi'); });
+  document.addEventListener('mouseup', function () { imlec.classList.remove('tiklandi'); });
+
+  let dongudeMi = false;
+  function ciz() {
+    const fark = ((hedefAci - aci + 540) % 360) - 180;
+    aci += fark * 0.2;
+    imlec.style.transform = 'translate(' + (x - 33) + 'px, ' + (y - 17) + 'px) rotate(' + aci + 'deg)';
+    if (Math.abs(fark) > 0.5) {
+      requestAnimationFrame(ciz);
+    } else {
+      dongudeMi = false;
+    }
+  }
+  document.addEventListener('mousemove', function () {
+    if (!dongudeMi) { dongudeMi = true; requestAnimationFrame(ciz); }
+  });
+}
+
+
+/* ---------------------------------------------------------------------
+   N) KARANLIK / AYDINLIK MOD
+   --------------------------------------------------------------------- */
+function temaDegistiriciyiBaslat() {
+  const buton = document.querySelector('.tema-butonu');
+  if (!buton) return;
+  const kok = document.documentElement;
+
+  function dugmeyiGuncelle() {
+    const koyuMu = kok.getAttribute('data-tema') === 'koyu';
+    const yazi = koyuMu ? 'Aydınlık moda geç' : 'Karanlık moda geç';
+    buton.setAttribute('aria-label', yazi);
+    buton.setAttribute('title', yazi);
+  }
+
+  function temayiUygula(tema) {
+    kok.setAttribute('data-tema', tema);
+    try { localStorage.setItem('tema', tema); } catch (hata) {}
+    dugmeyiGuncelle();
+  }
+
+  buton.addEventListener('click', function () {
+    const yeniTema = kok.getAttribute('data-tema') === 'koyu' ? 'acik' : 'koyu';
+
+    if (!document.startViewTransition) { temayiUygula(yeniTema); return; }
+
+    const kutu = buton.getBoundingClientRect();
+    const x = kutu.left + kutu.width / 2;
+    const y = kutu.top + kutu.height / 2;
+    const yaricap = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+    const gecis = document.startViewTransition(function () { temayiUygula(yeniTema); });
+    setTimeout(function () {
+      if (kok.getAttribute('data-tema') !== yeniTema) temayiUygula(yeniTema);
+    }, 400);
+    gecis.ready.then(function () {
+      kok.animate(
+        { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + yaricap + 'px at ' + x + 'px ' + y + 'px)'] },
+        { duration: 750, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
+      );
+    }).catch(function () {});
+  });
+
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (olay) {
+      let kayitli = null;
+      try { kayitli = localStorage.getItem('tema'); } catch (hata) {}
+      if (!kayitli) { kok.setAttribute('data-tema', olay.matches ? 'koyu' : 'acik'); dugmeyiGuncelle(); }
+    });
+  }
+
+  dugmeyiGuncelle();
+}
+
+
+/* ---------------------------------------------------------------------
+   HEPSİNİ BAŞLAT
+   --------------------------------------------------------------------- */
+function sablonaOzelBaslat() {
+  temaDegistiriciyiBaslat();
+  mobilMenuyuDuzenle();
+  ucakImleciniBaslat();
+  sayfaGecisleriniBaslat();
+  yuklemeEkraniniKapat();
+  kariyerRotasiniBaslat();
+  egimEfektiniBaslat();
+  dersKartlariniBagla();
+  formUcaginiBagla();
+  filtreAnimasyonunuBagla();
+  tiklayincaUcakKaldir();
+
+  const kaydirinca = function () {
+    kaydirmaCubugunuGuncelle();
+    daglariKaydir();
+    zamanHattiniGuncelle();
+  };
+  kaydirinca();
+  window.addEventListener('scroll', kaydirinca);
+  window.addEventListener('resize', kaydirinca);
+}

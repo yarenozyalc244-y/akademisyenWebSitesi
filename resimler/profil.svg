@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="arkaPlan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5aa9e6"/>
+      <stop offset="1" stop-color="#1b4f8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#arkaPlan)"/>
+  <circle cx="200" cy="160" r="72" fill="#dbeafe"/>
+  <path d="M60 400c0-80 63-140 140-140s140 60 140 140z" fill="#dbeafe"/>
+</svg>

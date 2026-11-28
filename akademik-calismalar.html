@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akademik Çalışmalar | Dr. Deniz Yıldırım</title>
+  <meta name="description" content="Dr. Deniz Yıldırım — Örnek Teknik Üniversitesi Havacılık ve Uzay Mühendisliği Bölümü öğretim görevlisi kişisel akademik sayfası.">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link href="css/stil.css" rel="stylesheet">
+</head>
+<body class="sayfa-calismalar">
+
+  <script>
+    try {
+      if (sessionStorage.getItem('ucusGecisi')) {
+        document.documentElement.classList.add('gecisle-geldi');
+        sessionStorage.removeItem('ucusGecisi');
+      }
+    } catch (hata) {}
+
+    (function () {
+      var tema = null;
+      try { tema = localStorage.getItem('tema'); } catch (hata) {}
+      if (tema !== 'koyu' && tema !== 'acik') {
+        tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'koyu' : 'acik';
+      }
+      document.documentElement.setAttribute('data-tema', tema);
+    })();
+  </script>
+
+  <!-- ================= SAYFA GEÇİŞİ: UÇAK PENCERESİ ================= -->
+  <div class="gecis-perdesi" aria-hidden="true">
+    <div class="ucak-penceresi">
+      <span class="pencere-storu"></span>
+    </div>
+    <p class="gecis-yazisi"></p>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="jet-sekli" viewBox="0 0 64 64">
+      <path fill="currentColor" d="M62 32 C58 30 54 29 48 29 L36 29 L24 6 L18 6 L24 29 L12 29 L6 20 L2 20 L5 32 L2 44 L6 44 L12 35 L24 35 L18 58 L24 58 L36 35 L48 35 C54 35 58 34 62 32 Z"/>
+    </symbol>
+  </svg>
+
+  <div class="kaydirma-cubugu" aria-hidden="true">
+    <span class="kaydirma-ilerlemesi"><span class="kaydirma-ucagi"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></span></span>
+  </div>
+
+  <!-- ================= ÜST MENÜ ================= -->
+  <nav class="navbar navbar-expand-xl fixed-top ust-menu" data-bs-theme="dark">
+    <div class="container">
+      <a class="navbar-brand logo" href="index.html">
+        <span class="logo-ikon"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></span>
+        <span class="logo-yazi">Deniz Yıldırım<small>Havacılık ve Uzay Müh.</small></span>
+      </a>
+      <div class="menu-araclari order-xl-last">
+        <button type="button" class="tema-butonu" aria-label="Karanlık moda geç" title="Karanlık moda geç">
+          <i class="bi bi-sun-fill tema-gunes"></i>
+          <i class="bi bi-moon-stars-fill tema-ay"></i>
+        </button>
+        <button class="navbar-toggler menu-acma-butonu" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç/kapat">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="anaMenu">
+        <ul class="navbar-nav ms-auto menu-listesi">
+          <li class="nav-item"><a class="nav-link menu-baglanti" href="index.html">Ana Sayfa</a></li>
+          <li class="nav-item"><a class="nav-link menu-baglanti" href="ozgecmis.html">Özgeçmiş</a></li>
+          <li class="nav-item"><a class="nav-link menu-baglanti aktif" aria-current="page" href="akademik-calismalar.html">Akademik Çalışmalar</a></li>
+          <li class="nav-item"><a class="nav-link menu-baglanti" href="uzmanlik-alanlari.html">Uzmanlık Alanları</a></li>
+          <li class="nav-item"><a class="nav-link menu-baglanti" href="dersler.html">Dersler</a></li>
+          <li class="nav-item"><a class="nav-link menu-baglanti" href="iletisim.html">İletişim</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= SAYFA BAŞLIĞI ================= -->
+  <header class="sayfa-basligi">
+    <div class="bulut bulut-1" aria-hidden="true"></div>
+    <div class="bulut bulut-2" aria-hidden="true"></div>
+    <div class="container position-relative">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb yol-haritasi">
+          <li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Akademik Çalışmalar</li>
+        </ol>
+      </nav>
+      <h1 class="sayfa-basligi-yazi">Akademik Çalışmalar</h1>
+      <p class="sayfa-basligi-aciklama">Makaleler, bildiriler ve araştırma projeleri</p>
+    </div>
+    <div class="pist" aria-hidden="true"><span class="pist-isiklari"></span></div>
+    <div class="kalkis-ucagi" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></div>
+  </header>
+
+  <main class="bolum">
+    <div class="container">
+      <div class="filtre-cubugu belirecek">
+        <div class="filtre-butonlari">
+            <button type="button" class="btn yayin-filtre-butonu aktif" data-tur="hepsi">Tümü</button>
+            <button type="button" class="btn yayin-filtre-butonu" data-tur="makale">Makaleler</button>
+            <button type="button" class="btn yayin-filtre-butonu" data-tur="bildiri">Bildiriler</button>
+            <button type="button" class="btn yayin-filtre-butonu" data-tur="proje">Projeler</button>
+        </div>
+        <div class="arama-alani">
+          <i class="bi bi-search"></i>
+          <input type="search" class="form-control yayin-arama-kutusu" placeholder="Başlık, yazar veya dergi ara…" aria-label="Yayın ara">
+        </div>
+      </div>
+      <p class="sonuc-bilgisi"><i class="bi bi-airplane-fill me-1"></i><span class="sonuc-sayisi">8</span> çalışma uçuşta</p>
+      <div class="row g-4">
+        <div class="col-md-6 yayin-ogesi belirecek" data-tur="makale">
+          <article class="yayin-karti egim-efekti">
+            <div class="yayin-ust-bilgi">
+              <span class="yayin-ikonu"><i class="bi bi-journal-text"></i></span>
+              <span class="yayin-turu tur-makale">Makale</span>
+              <span class="yayin-yili">2024</span>
+            </div>
+            <h3 class="yayin-basligi">İnsansız hava araçlarında kanat ucu girdaplarının azaltılmasına yönelik sayısal bir çalışma</h3>
+            <p class="yayin-yazarlari"><i class="bi bi-people me-1"></i>D. Yıldırım, A. Demir</p>
+            <p class="yayin-yeri"><i class="bi bi-bookmark me-1"></i>Havacılık ve Uzay Teknolojileri Dergisi, 17(2), 45–58</p>
+          </article>
+        </div>
+        <div class="col-md-6 yayin-ogesi belirecek" data-tur="makale">
+          <article class="yayin-karti egim-efekti">
+            <div class="yayin-ust-bilgi">
+              <span class="yayin-ikonu"><i class="bi bi-journal-text"></i></span>
+              <span class="yayin-turu tur-makale">Makale</span>
+              <span class="yayin-yili">2023</span>
+            </div>
+            <h3 class="yayin-basligi">Aeroelastic analysis of morphing wing structures using reduced-order models</h3>
+            <p class="yayin-yazarlari"><i class="bi bi-people me-1"></i>D. Yıldırım, M. Koç, S. Arslan</p>
+            <p class="yayin-yeri"><i class="bi bi-bookmark me-1"></i>Journal of Aerospace Engineering Research, 12(4), 211–229</p>
+          </article>
+        </div>
+        <div class="col-md-6 yayin-ogesi belirecek" data-tur="bildiri">
+          <article class="yayin-karti egim-efekti">
+            <div class="yayin-ust-bilgi">
+              <span class="yayin-ikonu"><i class="bi bi-mic"></i></span>
+              <span class="yayin-turu tur-bildiri">Bildiri</span>
+              <span class="yayin-yili">2023</span>
+            </div>
+            <h3 class="yayin-basligi">Düşük Reynolds sayılarında kanat profili performansının deneysel incelenmesi</h3>
+            <p class="yayin-yazarlari"><i class="bi bi-people me-1"></i>D. Yıldırım, E. Şahin</p>
+            <p class="yayin-yeri"><i class="bi bi-bookmark me-1"></i>Ulusal Havacılık ve Uzay Sempozyumu, Ankara</p>
+          </article>
+        </div>
+        <div class="col-md-6 yayin-ogesi belirecek" data-tur="proje">
+          <article class="yayin-karti egim-efekti">
+            <div class="yayin-ust-bilgi">
+              <span class="yayin-ikonu"><i class="bi bi-kanban"></i></span>
+              <span class="yayin-turu tur-proje">Proje</span>
+              <span class="yayin-yili">2022–2025</span>
+            </div>
+            <h3 class="yayin-basligi">Değişken geometrili (morfing) kanat tasarımı ve aeroelastik optimizasyonu</h3>
+            <p class="yayin-yazarlari"><i class="bi bi-people me-1"></i>Proje Yürütücüsü</p>
+            <p class="yayin-yeri"><i class="bi bi-bookmark me-1"></i>TÜBİTAK 1001 Araştırma Projesi</p>
+          </article>
+        </div>
+        <div class="col-md-6 yayin-ogesi belirecek" data-tur="makale">
+          <article class="yayin-karti egim-efekti">
+            <div class="yayin-ust-bilgi">
+              <span class="yayin-ikonu"><i class="bi bi-journal-text"></i></span>
+              <span class="yayin-turu tur-makale">Makale</span>
+              <span class="yayin-yili">2022</span>
+            </div>
+            <h3 class="yayin-basligi">Kompozit İHA gövdelerinde titreşim ve modal analiz</h3>
+            <p class="yayin-yazarlari"><i class="bi bi-people me-1"></i>D. Yıldırım, B. Çelik</p>
+            <p class="yayin-yeri"><i class="bi bi-bookmark me-1"></i>Mühendislik Bilimleri Dergisi, 28(1), 77–90</p>
+          </article>
+        </div>
+        <div class="col-md-6 yayin-ogesi belirecek" data-tur="bildiri">
+          <article class="yayin-karti egim-efekti">
+            <div class="yayin-ust-bilgi">
+              <span class="yayin-ikonu"><i class="bi bi-mic"></i></span>
+              <span class="yayin-turu tur-bildiri">Bildiri</span>
+              <span class="yayin-yili">2021</span>
+            </div>
+            <h3 class="yayin-basligi">CFD-based optimization of a small turbojet engine inlet</h3>
+            <p class="yayin-yazarlari"><i class="bi bi-people me-1"></i>D. Yıldırım, K. Aksoy</p>
+            <p class="yayin-yeri"><i class="bi bi-bookmark me-1"></i>International Conference on Aerospace Sciences, İstanbul</p>
+          </article>
+        </div>
+        <div class="col-md-6 yayin-ogesi belirecek" data-tur="proje">
+          <article class="yayin-karti egim-efekti">
+            <div class="yayin-ust-bilgi">
+              <span class="yayin-ikonu"><i class="bi bi-kanban"></i></span>
+              <span class="yayin-turu tur-proje">Proje</span>
+              <span class="yayin-yili">2020–2022</span>
+            </div>
+            <h3 class="yayin-basligi">Yerli insansız hava aracı için hafif kompozit kanat geliştirilmesi</h3>
+            <p class="yayin-yazarlari"><i class="bi bi-people me-1"></i>Araştırmacı</p>
+            <p class="yayin-yeri"><i class="bi bi-bookmark me-1"></i>Bilimsel Araştırma Projesi (BAP)</p>
+          </article>
+        </div>
+        <div class="col-md-6 yayin-ogesi belirecek" data-tur="bildiri">
+          <article class="yayin-karti egim-efekti">
+            <div class="yayin-ust-bilgi">
+              <span class="yayin-ikonu"><i class="bi bi-mic"></i></span>
+              <span class="yayin-turu tur-bildiri">Bildiri</span>
+              <span class="yayin-yili">2020</span>
+            </div>
+            <h3 class="yayin-basligi">Pervane–kanat etkileşiminin hesaplamalı akışkanlar dinamiği ile incelenmesi</h3>
+            <p class="yayin-yazarlari"><i class="bi bi-people me-1"></i>D. Yıldırım, A. Demir</p>
+            <p class="yayin-yeri"><i class="bi bi-bookmark me-1"></i>Uluslararası Havacılık Teknolojileri Kongresi, İzmir</p>
+          </article>
+        </div>
+      </div>
+      <div class="sonuc-yok-mesaji d-none">
+        <span class="kayip-ucak"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></span>
+        <p>Bu rotada çalışma bulunamadı. Başka bir kelime deneyin.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= ALT BİLGİ ================= -->
+  <footer class="alt-bilgi">
+    <div class="alt-bilgi-ucagi" aria-hidden="true"><span class="duman"></span><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></div>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="logo" href="index.html">
+            <span class="logo-ikon"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></span>
+            <span class="logo-yazi">Deniz Yıldırım<small>Havacılık ve Uzay Müh.</small></span>
+          </a>
+          <p class="alt-bilgi-yazi mt-3">Öğretim Görevlisi Dr. Deniz Yıldırım · Örnek Teknik Üniversitesi, Havacılık ve Uzay Mühendisliği Bölümü</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h3 class="alt-bilgi-baslik">Sayfalar</h3>
+          <ul class="alt-bilgi-listesi">
+            <li><a href="ozgecmis.html">Özgeçmiş</a></li>
+            <li><a href="akademik-calismalar.html">Akademik Çalışmalar</a></li>
+            <li><a href="uzmanlik-alanlari.html">Uzmanlık Alanları</a></li>
+            <li><a href="dersler.html">Dersler</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h3 class="alt-bilgi-baslik">İletişim</h3>
+          <ul class="alt-bilgi-listesi">
+            <li><i class="bi bi-envelope me-2"></i>deniz.yildirim@ornekuniversite.edu.tr</li>
+            <li><i class="bi bi-telephone me-2"></i>+90 (312) 000 00 00</li>
+            <li><i class="bi bi-geo-alt me-2"></i>B Blok, Oda 214</li>
+          </ul>
+        </div>
+      </div>
+      <div class="alt-bilgi-alt">© <span class="guncel-yil">2026</span> Dr. Deniz Yıldırım · İyi uçuşlar!</div>
+    </div>
+  </footer>
+
+  <button type="button" class="yukari-cik-butonu" aria-label="Sayfanın başına dön"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/betik.js"></script>
+</body>
+</html>

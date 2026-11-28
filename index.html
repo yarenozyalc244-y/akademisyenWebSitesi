@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ana Sayfa | Dr. Deniz Yıldırım</title>
+  <meta name="description" content="Dr. Deniz Yıldırım — Örnek Teknik Üniversitesi Havacılık ve Uzay Mühendisliği Bölümü öğretim görevlisi kişisel akademik sayfası.">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link href="css/stil.css" rel="stylesheet">
+</head>
+<body class="sayfa-anasayfa">
+
+  <script>
+    try {
+      if (sessionStorage.getItem('ucusGecisi')) {
+        document.documentElement.classList.add('gecisle-geldi');
+        sessionStorage.removeItem('ucusGecisi');
+      }
+    } catch (hata) {}
+
+    (function () {
+      var tema = null;
+      try { tema = localStorage.getItem('tema'); } catch (hata) {}
+      if (tema !== 'koyu' && tema !== 'acik') {
+        tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'koyu' : 'acik';
+      }
+      document.documentElement.setAttribute('data-tema', tema);
+    })();
+  </script>
+
+  <div class="yukleme-ekrani" aria-hidden="true">
+    <div class="yukleme-icerigi">
+      <div class="yukleme-pisti"><span class="yukleme-ucagi"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></span></div>
+      <p>Kalkışa hazırlanıyor…</p>
+    </div>
+  </div>
+
+  <script>
+    try {
+      if (sessionStorage.getItem('ucusGecisi')) {
+        document.documentElement.classList.add('gecisle-geldi');
+        sessionStorage.removeItem('ucusGecisi');
+      }
+    } catch (hata) {}
+
+    (function () {
+      var tema = null;
+      try { tema = localStorage.getItem('tema'); } catch (hata) {}
+      if (tema !== 'koyu' && tema !== 'acik') {
+        tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'koyu' : 'acik';
+      }
+      document.documentElement.setAttribute('data-tema', tema);
+    })();
+  </script>
+
+  <!-- ================= SAYFA GEÇİŞİ: UÇAK PENCERESİ ================= -->
+  <div class="gecis-perdesi" aria-hidden="true">
+    <div class="ucak-penceresi">
+      <span class="pencere-storu"></span>
+    </div>
+    <p class="gecis-yazisi"></p>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="jet-sekli" viewBox="0 0 64 64">
+      <path fill="currentColor" d="M62 32 C58 30 54 29 48 29 L36 29 L24 6 L18 6 L24 29 L12 29 L6 20 L2 20 L5 32 L2 44 L6 44 L12 35 L24 35 L18 58 L24 58 L36 35 L48 35 C54 35 58 34 62 32 Z"/>
+    </symbol>
+  </svg>
+
+  <div class="kaydirma-cubugu" aria-hidden="true">
+    <span class="kaydirma-ilerlemesi"><span class="kaydirma-ucagi"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></span></span>
+  </div>
+
+  <!-- ================= ÜST MENÜ ================= -->
+  <nav class="navbar navbar-expand-xl fixed-top ust-menu" data-bs-theme="dark">
+    <div class="container">
+      <a class="navbar-brand logo" href="index.html">
+        <span class="logo-ikon"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></span>
+        <span class="logo-yazi">Deniz Yıldırım<small>Havacılık ve Uzay Müh.</small></span>
+      </a>
+      <div class="menu-araclari order-xl-last">
+        <button type="button" class="tema-butonu" aria-label="Karanlık moda geç" title="Karanlık moda geç">
+          <i class="bi bi-sun-fill tema-gunes"></i>
+          <i class="bi bi-moon-stars-fill tema-ay"></i>
+        </button>
+        <button class="navbar-toggler menu-acma-butonu" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç/kapat">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="anaMenu">
+        <ul class="navbar-nav ms-auto menu-listesi">
+          <li class="nav-item"><a class="nav-link menu-baglanti aktif" aria-current="page" href="index.html">Ana Sayfa</a></li>
+          <li class="nav-item"><a class="nav-link menu-baglanti" href="ozgecmis.html">Özgeçmiş</a></li>
+          <li class="nav-item"><a class="nav-link menu-baglanti" href="akademik-calismalar.html">Akademik Çalışmalar</a></li>
+          <li class="nav-item"><a class="nav-link menu-baglanti" href="uzmanlik-alanlari.html">Uzmanlık Alanları</a></li>
+          <li class="nav-item"><a class="nav-link menu-baglanti" href="dersler.html">Dersler</a></li>
+          <li class="nav-item"><a class="nav-link menu-baglanti" href="iletisim.html">İletişim</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= KARŞILAMA ALANI ================= -->
+  <section class="karsilama-alani" title="Gökyüzüne tıklayın, bir uçak kalksın!">
+    <div class="gunes-parlamasi" aria-hidden="true"></div>
+    <div class="bulut bulut-1" aria-hidden="true"></div>
+    <div class="bulut bulut-2" aria-hidden="true"></div>
+    <div class="bulut bulut-3" aria-hidden="true"></div>
+
+    <div class="uzak-ucak" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></div>
+
+    <div class="formasyon-yolu" aria-hidden="true">
+      <div class="formasyon">
+        <div class="formasyon-ucagi lider"><span class="duman"></span><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></div>
+        <div class="formasyon-ucagi kanat-ust"><span class="duman"></span><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></div>
+        <div class="formasyon-ucagi kanat-alt"><span class="duman"></span><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></div>
+      </div>
+    </div>
+
+    <div class="container position-relative">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7 text-center text-lg-start">
+          <span class="karsilama-rozeti"><i class="bi bi-airplane-engines me-2"></i>Havacılık ve Uzay Mühendisliği Bölümü</span>
+          <h1 class="karsilama-basligi">Merhaba, ben<br><span class="vurgulu-isim">Dr. Deniz Yıldırım</span></h1>
+          <p class="karsilama-unvani">Öğretim Görevlisi · Örnek Teknik Üniversitesi</p>
+          <p class="karsilama-yazisi">Aerodinamik, aeroelastisite ve insansız hava araçları üzerine araştırmalar yürütüyor; öğrencilerimle birlikte gökyüzünün mühendisliğini öğreniyorum.</p>
+          <div class="karsilama-butonlari">
+            <a href="akademik-calismalar.html" class="btn beyaz-buton ucan-ikonlu">Çalışmalarım <i class="bi bi-airplane-fill"></i></a>
+            <a href="iletisim.html" class="btn seffaf-buton ucan-ikonlu">İletişim <i class="bi bi-send-fill"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="profil-alani">
+            <span class="yorunge-cizgisi" aria-hidden="true"></span>
+            <img src="resimler/profil.svg" alt="Dr. Deniz Yıldırım profil fotoğrafı" class="profil-foto">
+            <div class="yorungedeki-ucak" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <svg class="dag-katmani dag-uzak" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 220 L0 140 L120 80 L230 130 L360 50 L480 120 L600 70 L720 130 L860 40 L980 110 L1100 60 L1220 120 L1340 70 L1440 110 L1440 220 Z"/></svg>
+    <svg class="dag-katmani dag-orta" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 220 L0 170 L160 110 L300 160 L440 100 L600 170 L760 110 L900 165 L1060 100 L1200 160 L1320 120 L1440 150 L1440 220 Z"/></svg>
+    <svg class="dag-katmani dag-yakin" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 220 L0 190 C200 150 360 200 540 175 C720 150 900 205 1080 180 C1260 155 1360 190 1440 180 L1440 220 Z"/></svg>
+  </section>
+
+  <main>
+    <!-- ================= KARİYER ROTASI (kaydırınca çizilir) ================= -->
+    <section class="rota-bolumu">
+      <div class="container">
+        <div class="row g-3 sayilar">
+          <div class="col-6 col-lg-3"><div class="sayi-kutusu belirecek"><span class="sayac" data-hedef="24">0</span><small>Yayın</small></div></div>
+          <div class="col-6 col-lg-3"><div class="sayi-kutusu belirecek"><span class="sayac" data-hedef="6">0</span><small>Proje</small></div></div>
+          <div class="col-6 col-lg-3"><div class="sayi-kutusu belirecek"><span class="sayac" data-hedef="6">0</span><small>Ders</small></div></div>
+          <div class="col-6 col-lg-3"><div class="sayi-kutusu belirecek"><span class="sayac" data-hedef="12">0</span><small>Yıl Deneyim</small></div></div>
+        </div>
+        <div class="afisli-baslik belirecek">
+          <div class="afis-grubu">
+            <span class="afis-ucagi"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></span>
+            <span class="afis-ipi"></span>
+            <h2 class="afis">Kariyer Rotam</h2>
+          </div>
+        </div>
+        <p class="afis-aciklamasi belirecek">Sayfayı kaydırdıkça uçak rotada ilerler</p>
+        <svg class="rota-cizimi" viewBox="0 0 1000 320" role="img" aria-label="2009 lisanstan 2021 öğretim görevliliğine kariyer rotası">
+          <path class="rota-yolu-zemin" d="M 40 250 C 200 250, 220 90, 370 110 S 580 270, 700 190 S 880 50, 960 70"/>
+          <path class="rota-yolu-dolu" d="M 40 250 C 200 250, 220 90, 370 110 S 580 270, 700 190 S 880 50, 960 70"/>
+          <g class="rota-duragi" data-oran="0.02"><circle r="10"/><text y="40" text-anchor="start">2009 · Lisans</text></g>
+          <g class="rota-duragi" data-oran="0.34"><circle r="10"/><text y="-24" text-anchor="middle">2013 · Yüksek Lisans</text></g>
+          <g class="rota-duragi" data-oran="0.66"><circle r="10"/><text y="42" text-anchor="middle">2016 · Doktora</text></g>
+          <g class="rota-duragi" data-oran="0.98"><circle r="10"/><text y="42" text-anchor="end">2021 · Öğretim Görevlisi</text></g>
+          <g class="rota-ucagi"><use href="#jet-sekli" x="-28" y="-28" width="56" height="56"/></g>
+        </svg>
+        <ul class="rota-listesi d-md-none">
+          <li><b>2009</b> Lisans</li><li><b>2013</b> Yüksek Lisans</li><li><b>2016</b> Doktora</li><li><b>2021</b> Öğretim Görevlisi</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= HAKKIMDA + SAYFALAR ================= -->
+    <section class="bolum">
+      <div class="container">
+        <div class="afisli-baslik belirecek">
+          <div class="afis-grubu">
+            <span class="afis-ucagi"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></span>
+            <span class="afis-ipi"></span>
+            <h2 class="afis">Hakkımda</h2>
+          </div>
+        </div>
+        <p class="giris-yazisi belirecek">Örnek Teknik Üniversitesi Havacılık ve Uzay Mühendisliği Bölümü'nde öğretim görevlisi olarak çalışmaktayım. Araştırmalarım aerodinamik, aeroelastisite ve insansız hava araçları üzerine yoğunlaşmaktadır. Derslerimde havacılık mühendisliğinin temel prensiplerini laboratuvar uygulamaları ve gerçek projelerle birleştirerek öğrencilerime aktarmayı amaçlıyorum.</p>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <a href="ozgecmis.html" class="sayfa-karti egim-efekti belirecek"><span class="sayfa-karti-ikonu"><i class="bi bi-person-vcard"></i></span><h3>Özgeçmiş</h3><p>Eğitim, deneyim ve ödüller.</p><span class="sayfa-karti-ok">Uç <i class="bi bi-airplane-fill"></i></span></a>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <a href="akademik-calismalar.html" class="sayfa-karti egim-efekti belirecek"><span class="sayfa-karti-ikonu"><i class="bi bi-journal-text"></i></span><h3>Akademik Çalışmalar</h3><p>Makaleler, bildiriler ve projeler.</p><span class="sayfa-karti-ok">Uç <i class="bi bi-airplane-fill"></i></span></a>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <a href="uzmanlik-alanlari.html" class="sayfa-karti egim-efekti belirecek"><span class="sayfa-karti-ikonu"><i class="bi bi-bullseye"></i></span><h3>Uzmanlık Alanları</h3><p>Araştırma konuları ve yetkinlikler.</p><span class="sayfa-karti-ok">Uç <i class="bi bi-airplane-fill"></i></span></a>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <a href="dersler.html" class="sayfa-karti egim-efekti belirecek"><span class="sayfa-karti-ikonu"><i class="bi bi-easel"></i></span><h3>Dersler</h3><p>Lisans ve lisansüstü dersler.</p><span class="sayfa-karti-ok">Uç <i class="bi bi-airplane-fill"></i></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SON YAYINLAR ================= -->
+    <section class="bolum acik-zemin">
+      <div class="container">
+        <div class="afisli-baslik belirecek">
+          <div class="afis-grubu">
+            <span class="afis-ucagi"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></span>
+            <span class="afis-ipi"></span>
+            <h2 class="afis">Son Yayınlar</h2>
+          </div>
+        </div>
+        <div class="row g-4">
+        <div class="col-md-6 col-lg-4 yayin-ogesi belirecek" data-tur="makale">
+          <article class="yayin-karti egim-efekti">
+            <div class="yayin-ust-bilgi">
+              <span class="yayin-ikonu"><i class="bi bi-journal-text"></i></span>
+              <span class="yayin-turu tur-makale">Makale</span>
+              <span class="yayin-yili">2024</span>
+            </div>
+            <h3 class="yayin-basligi">İnsansız hava araçlarında kanat ucu girdaplarının azaltılmasına yönelik sayısal bir çalışma</h3>
+            <p class="yayin-yazarlari"><i class="bi bi-people me-1"></i>D. Yıldırım, A. Demir</p>
+            <p class="yayin-yeri"><i class="bi bi-bookmark me-1"></i>Havacılık ve Uzay Teknolojileri Dergisi, 17(2), 45–58</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 yayin-ogesi belirecek" data-tur="makale">
+          <article class="yayin-karti egim-efekti">
+            <div class="yayin-ust-bilgi">
+              <span class="yayin-ikonu"><i class="bi bi-journal-text"></i></span>
+              <span class="yayin-turu tur-makale">Makale</span>
+              <span class="yayin-yili">2023</span>
+            </div>
+            <h3 class="yayin-basligi">Aeroelastic analysis of morphing wing structures using reduced-order models</h3>
+            <p class="yayin-yazarlari"><i class="bi bi-people me-1"></i>D. Yıldırım, M. Koç, S. Arslan</p>
+            <p class="yayin-yeri"><i class="bi bi-bookmark me-1"></i>Journal of Aerospace Engineering Research, 12(4), 211–229</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 yayin-ogesi belirecek" data-tur="bildiri">
+          <article class="yayin-karti egim-efekti">
+            <div class="yayin-ust-bilgi">
+              <span class="yayin-ikonu"><i class="bi bi-mic"></i></span>
+              <span class="yayin-turu tur-bildiri">Bildiri</span>
+              <span class="yayin-yili">2023</span>
+            </div>
+            <h3 class="yayin-basligi">Düşük Reynolds sayılarında kanat profili performansının deneysel incelenmesi</h3>
+            <p class="yayin-yazarlari"><i class="bi bi-people me-1"></i>D. Yıldırım, E. Şahin</p>
+            <p class="yayin-yeri"><i class="bi bi-bookmark me-1"></i>Ulusal Havacılık ve Uzay Sempozyumu, Ankara</p>
+          </article>
+        </div>
+        </div>
+        <div class="text-center mt-5">
+          <a href="akademik-calismalar.html" class="btn ana-buton ucan-ikonlu">Tüm Çalışmalar <i class="bi bi-airplane-fill"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AKROBASİ ALANI: takla atan uçak ================= -->
+    <section class="akrobasi-alani">
+      <div class="dongu-sahnesi" aria-hidden="true">
+        <svg class="dongu-izi" width="900" height="300" viewBox="0 0 900 300">
+          <path pathLength="100" d="M -60 250 L 260 250 C 380 250 450 180 450 120 C 450 50 400 20 350 20 C 290 20 250 70 260 130 C 270 200 340 250 470 250 L 960 250"/>
+        </svg>
+        <div class="dongu-ucagi"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></div>
+      </div>
+      <div class="container text-center position-relative">
+        <h2 class="akrobasi-basligi belirecek">Bir projede birlikte uçalım mı?</h2>
+        <p class="akrobasi-yazisi belirecek">Tez danışmanlığı, araştırma iş birliği veya dersler hakkındaki sorularınız için bana ulaşın.</p>
+        <a href="iletisim.html" class="btn beyaz-buton ucan-ikonlu belirecek">İletişime Geç <i class="bi bi-send-fill"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= ALT BİLGİ ================= -->
+  <footer class="alt-bilgi">
+    <div class="alt-bilgi-ucagi" aria-hidden="true"><span class="duman"></span><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></div>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="logo" href="index.html">
+            <span class="logo-ikon"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></span>
+            <span class="logo-yazi">Deniz Yıldırım<small>Havacılık ve Uzay Müh.</small></span>
+          </a>
+          <p class="alt-bilgi-yazi mt-3">Öğretim Görevlisi Dr. Deniz Yıldırım · Örnek Teknik Üniversitesi, Havacılık ve Uzay Mühendisliği Bölümü</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h3 class="alt-bilgi-baslik">Sayfalar</h3>
+          <ul class="alt-bilgi-listesi">
+            <li><a href="ozgecmis.html">Özgeçmiş</a></li>
+            <li><a href="akademik-calismalar.html">Akademik Çalışmalar</a></li>
+            <li><a href="uzmanlik-alanlari.html">Uzmanlık Alanları</a></li>
+            <li><a href="dersler.html">Dersler</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h3 class="alt-bilgi-baslik">İletişim</h3>
+          <ul class="alt-bilgi-listesi">
+            <li><i class="bi bi-envelope me-2"></i>deniz.yildirim@ornekuniversite.edu.tr</li>
+            <li><i class="bi bi-telephone me-2"></i>+90 (312) 000 00 00</li>
+            <li><i class="bi bi-geo-alt me-2"></i>B Blok, Oda 214</li>
+          </ul>
+        </div>
+      </div>
+      <div class="alt-bilgi-alt">© <span class="guncel-yil">2026</span> Dr. Deniz Yıldırım · İyi uçuşlar!</div>
+    </div>
+  </footer>
+
+  <button type="button" class="yukari-cik-butonu" aria-label="Sayfanın başına dön"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
