@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img">
+  <title>Plazma aktüatörle akış kontrolü: kanat yüzeyinde DBD plazma ve yüzeye yapışık akım çizgileri</title>
+  <defs>
+    <linearGradient id="zemin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1f44"/><stop offset="1" stop-color="#1d4fd0"/></linearGradient>
+    <pattern id="izgara" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern>
+    <linearGradient id="kanat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bcd5fb"/></linearGradient>
+    <filter id="parilti" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <style>
+    .akim{fill:none;stroke:#93c5fd;stroke-width:2;stroke-linecap:round;stroke-dasharray:16 10;opacity:.8;animation:akis 2.4s linear infinite}
+    .plazma{animation:nabiz 1.6s ease-in-out infinite}
+    @keyframes akis{to{stroke-dashoffset:-52}}
+    @keyframes nabiz{50%{opacity:.45}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <rect width="640" height="320" fill="url(#zemin)"/>
+  <rect width="640" height="320" fill="url(#izgara)"/>
+
+  <!-- Akım çizgileri (yüzeye yapışık) -->
+  <path class="akim" d="M10,52 C140,52 220,44 300,44 C400,44 480,66 630,74"/>
+  <path class="akim" d="M10,84 C120,84 190,70 280,68 C380,66 460,98 630,108"/>
+  <path class="akim" d="M10,118 C110,118 170,98 260,94 C360,90 440,128 630,140"/>
+  <path class="akim" d="M10,150 C110,150 160,128 250,120 C340,112 420,150 630,170"/>
+  <path class="akim" d="M10,205 C120,205 180,198 270,196 C360,194 430,194 630,198"/>
+  <path class="akim" d="M10,238 C140,238 220,230 300,230 C400,230 480,228 630,232"/>
+  <path class="akim" d="M10,272 C160,272 260,266 340,266 C440,266 520,266 630,268"/>
+
+  <!-- Kanat profili -->
+  <path transform="translate(170,180)" d="M0,0 C4,-24 45,-40 100,-41 C185,-42 262,-18 300,0 C262,3 185,6 100,8 C45,9 8,10 0,0Z" fill="url(#kanat)" stroke="#fff" stroke-width="2"/>
+
+  <!-- DBD plazma bandı -->
+  <g class="plazma">
+    <path d="M210,147 C235,140 260,136 280,135 C295,134 305,134 318,135" fill="none" stroke="#c4b5fd" stroke-width="12" stroke-linecap="round" filter="url(#parilti)"/>
+    <path d="M210,147 C235,140 260,136 280,135 C295,134 305,134 318,135" fill="none" stroke="#ede9fe" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- Elektrotlar -->
+  <rect x="198" y="148" width="16" height="4" rx="1" fill="#fbbf24" transform="rotate(-14 206 150)"/>
+  <rect x="214" y="153" width="26" height="4" rx="1" fill="#1e3a8a" transform="rotate(-12 227 155)"/>
+</svg>

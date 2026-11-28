@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img">
+  <title>Pürüzlülük elemanlı silindir ve arkasında oluşan Kármán girdap caddesi</title>
+  <defs>
+    <linearGradient id="zemin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1f44"/><stop offset="1" stop-color="#1d4fd0"/></linearGradient>
+    <pattern id="izgara" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern>
+    <radialGradient id="silindir" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#93c5fd"/></radialGradient>
+    <path id="sarmal" d="M-5,0 a5,5 0 1,1 10,0 a10,10 0 1,1 -20,0 a15,15 0 1,1 30,0 a20,20 0 1,1 -40,0 a25,25 0 1,1 50,0" fill="none"/>
+  </defs>
+  <style>
+    .akim{fill:none;stroke:#93c5fd;stroke-width:2;stroke-linecap:round;stroke-dasharray:16 10;opacity:.75;animation:akis 2.4s linear infinite}
+    .iz{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:10 8;opacity:.45;animation:akis 2s linear infinite}
+    .saat{animation:saat 5s linear infinite}
+    .ters{animation:ters 5s linear infinite}
+    @keyframes akis{to{stroke-dashoffset:-52}}
+    @keyframes saat{to{transform:rotate(360deg)}}
+    @keyframes ters{to{transform:rotate(-360deg)}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <rect width="640" height="320" fill="url(#zemin)"/>
+  <rect width="640" height="320" fill="url(#izgara)"/>
+
+  <path class="akim" d="M10,58 C100,58 160,54 630,50"/>
+  <path class="akim" d="M10,92 C80,92 110,84 150,84 C200,84 260,78 630,76"/>
+  <path class="akim" d="M10,160 L88,160"/>
+  <path class="akim" d="M10,228 C80,228 110,236 150,236 C200,236 260,242 630,244"/>
+  <path class="akim" d="M10,262 C100,262 160,266 630,270"/>
+
+  <!-- Girdap izi -->
+  <path class="iz" d="M186,148 C230,110 290,180 330,192 C370,204 380,118 410,128 C440,138 460,210 490,196 C520,182 545,118 575,126 C600,132 615,160 630,170"/>
+
+  <!-- Kármán girdapları (sırayla zıt yönde dönen) -->
+  <g stroke="#dbeafe" stroke-width="2">
+    <g transform="translate(258,130) scale(.75)"><g class="saat"><use href="#sarmal"/></g></g>
+    <g transform="translate(335,194) scale(.85,-.85)"><g class="saat"><use href="#sarmal"/></g></g>
+    <g transform="translate(412,128) scale(.95)" opacity=".85"><g class="saat"><use href="#sarmal"/></g></g>
+    <g transform="translate(492,198) scale(1.05,-1.05)" opacity=".7"><g class="saat"><use href="#sarmal"/></g></g>
+    <g transform="translate(574,126) scale(1.1)" opacity=".55"><g class="saat"><use href="#sarmal"/></g></g>
+  </g>
+
+  <!-- Silindir ve pürüzlülük elemanları -->
+  <circle cx="140" cy="160" r="46" fill="url(#silindir)" stroke="#fff" stroke-width="2"/>
+  <g fill="#fbbf24" stroke="#fff" stroke-width="1.5">
+    <circle cx="163" cy="120" r="5.5"/>
+    <circle cx="163" cy="200" r="5.5"/>
+  </g>
+</svg>

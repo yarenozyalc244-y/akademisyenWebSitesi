@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img">
+  <title>Düşük Reynolds sayısında farklı kalınlık ve kamburluktaki kanat profilleri etrafında akış</title>
+  <defs>
+    <linearGradient id="zemin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1f44"/><stop offset="1" stop-color="#1d4fd0"/></linearGradient>
+    <pattern id="izgara" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern>
+    <linearGradient id="kanat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bcd5fb"/></linearGradient>
+    <path id="simetrik" d="M0,0 C2,-22 40,-30 90,-30 C170,-30 250,-10 300,0 C250,10 170,30 90,30 C40,30 2,22 0,0Z"/>
+    <path id="kamburlu" d="M0,0 C4,-24 45,-40 100,-41 C185,-42 262,-18 300,0 C262,3 185,6 100,8 C45,9 8,10 0,0Z"/>
+  </defs>
+  <style>
+    .akim{fill:none;stroke:#93c5fd;stroke-width:2;stroke-linecap:round;stroke-dasharray:16 10;opacity:.75;animation:akis 2.8s linear infinite}
+    .kabarcik{fill:none;stroke:#c4b5fd;stroke-width:2;stroke-dasharray:5 5;animation:akis 2s linear infinite}
+    .profil{fill:url(#kanat);stroke:#fff;stroke-width:2}
+    @keyframes akis{to{stroke-dashoffset:-52}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <rect width="640" height="320" fill="url(#zemin)"/>
+  <rect width="640" height="320" fill="url(#izgara)"/>
+
+  <!-- 1) İnce simetrik profil -->
+  <path class="akim" d="M10,56 C150,56 230,52 320,52 C420,52 500,60 630,62"/>
+  <path class="akim" d="M10,102 C150,102 230,106 320,106 C420,106 500,100 630,98"/>
+  <use href="#simetrik" class="profil" transform="translate(190,80) scale(0.85,0.45)" vector-effect="non-scaling-stroke"/>
+
+  <!-- 2) Kalın simetrik profil + laminer ayrılma kabarcığı -->
+  <path class="akim" d="M10,124 C150,124 220,114 310,114 C420,114 500,126 630,130"/>
+  <path class="akim" d="M10,200 C150,200 220,206 310,206 C420,206 500,200 630,198"/>
+  <use href="#simetrik" class="profil" transform="translate(190,165) scale(0.85,1)"/>
+  <ellipse class="kabarcik" cx="332" cy="132" rx="34" ry="6"/>
+
+  <!-- 3) Kamburlu profil -->
+  <path class="akim" d="M10,236 C140,236 210,214 300,212 C410,210 500,236 630,246"/>
+  <path class="akim" d="M10,282 C150,282 230,274 320,274 C420,274 500,270 630,272"/>
+  <use href="#kamburlu" class="profil" transform="translate(190,256) scale(0.85,0.9)"/>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img">
+  <title>Pasif akış kontrolü: tırtıklı firar kenarı ve dimple yüzeyli kanat (üstten görünüş)</title>
+  <defs>
+    <linearGradient id="zemin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1f44"/><stop offset="1" stop-color="#1d4fd0"/></linearGradient>
+    <pattern id="izgara" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern>
+    <linearGradient id="kanat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bcd5fb"/></linearGradient>
+    <radialGradient id="cukur" cx=".4" cy=".4" r=".6"><stop offset="0" stop-color="#1e3a8a" stop-opacity=".75"/><stop offset=".7" stop-color="#3b82f6" stop-opacity=".35"/><stop offset="1" stop-color="#93c5fd" stop-opacity="0"/></radialGradient>
+    <pattern id="dimple" width="30" height="24" patternUnits="userSpaceOnUse" x="125" y="108"><circle cx="15" cy="12" r="7.5" fill="url(#cukur)"/></pattern>
+    <marker id="ok" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#dbeafe"/></marker>
+  </defs>
+  <style>
+    .akim{fill:none;stroke:#93c5fd;stroke-width:2;stroke-linecap:round;stroke-dasharray:12 8;opacity:.8;animation:akis 1.8s linear infinite}
+    .serbest{stroke:#dbeafe;stroke-width:2;opacity:.75}
+    @keyframes akis{to{stroke-dashoffset:-40}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <rect width="640" height="320" fill="url(#zemin)"/>
+  <rect width="640" height="320" fill="url(#izgara)"/>
+
+  <!-- Serbest akım (yukarıdan aşağı) -->
+  <g class="serbest">
+    <path d="M150,12 L150,60" marker-end="url(#ok)"/><path d="M230,12 L230,60" marker-end="url(#ok)"/>
+    <path d="M310,12 L310,60" marker-end="url(#ok)"/><path d="M390,12 L390,60" marker-end="url(#ok)"/>
+    <path d="M470,12 L470,60" marker-end="url(#ok)"/>
+  </g>
+
+  <!-- Kanat planformu, tırtıklı firar kenarı -->
+  <path d="M110,92 Q110,78 124,78 L526,78 Q540,78 540,92 L540,200 L520,228 L500,200 L480,228 L460,200 L440,228 L420,200 L400,228 L380,200 L360,228 L340,200 L320,228 L300,200 L280,228 L260,200 L240,228 L220,200 L200,228 L180,200 L160,228 L140,200 L120,228 L110,200 Z" fill="url(#kanat)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Hücum kenarı vurgusu -->
+  <path d="M112,90 L538,90" stroke="#93c5fd" stroke-width="3" opacity=".6"/>
+  <!-- Dimple yüzeyi -->
+  <rect x="125" y="108" width="390" height="72" rx="10" fill="url(#dimple)"/>
+
+  <!-- Dişlerin arkasındaki akım -->
+  <path class="akim" d="M120,230 C112,250 128,268 120,288 C112,306 124,314 120,320"/>
+  <path class="akim" d="M200,230 C192,250 208,268 200,288 C192,306 204,314 200,320"/>
+  <path class="akim" d="M280,230 C272,250 288,268 280,288 C272,306 284,314 280,320"/>
+  <path class="akim" d="M360,230 C352,250 368,268 360,288 C352,306 364,314 360,320"/>
+  <path class="akim" d="M440,230 C432,250 448,268 440,288 C432,306 444,314 440,320"/>
+  <path class="akim" d="M520,230 C512,250 528,268 520,288 C512,306 524,314 520,320"/>
+  <g fill="none" stroke="#c4b5fd" stroke-width="1.8" opacity=".7">
+    <circle cx="160" cy="262" r="9" stroke-dasharray="4 4"/><circle cx="240" cy="270" r="8" stroke-dasharray="4 4"/>
+    <circle cx="320" cy="262" r="9" stroke-dasharray="4 4"/><circle cx="400" cy="270" r="8" stroke-dasharray="4 4"/>
+    <circle cx="480" cy="262" r="9" stroke-dasharray="4 4"/>
+  </g>
+</svg>

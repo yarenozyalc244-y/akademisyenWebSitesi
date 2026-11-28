@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img">
+  <title>Duman tırmığıyla akış görüntüleme: kanat etrafındaki duman çizgileri ve kamera</title>
+  <defs>
+    <linearGradient id="zemin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1f44"/><stop offset="1" stop-color="#1d4fd0"/></linearGradient>
+    <pattern id="izgara" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern>
+    <linearGradient id="kanat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bcd5fb"/></linearGradient>
+    <linearGradient id="isik" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbeafe" stop-opacity=".16"/><stop offset="1" stop-color="#dbeafe" stop-opacity="0"/></linearGradient>
+    <filter id="bulanik" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="1.2"/></filter>
+  </defs>
+  <style>
+    .duman{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:40 6;opacity:.85;animation:akis 3.2s linear infinite}
+    @keyframes akis{to{stroke-dashoffset:-92}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <rect width="640" height="320" fill="url(#zemin)"/>
+  <rect width="640" height="320" fill="url(#izgara)"/>
+
+  <!-- Kameradan gelen ışık -->
+  <path d="M572,58 L330,320 L640,320 L640,90 Z" fill="url(#isik)"/>
+
+  <!-- Duman çizgileri -->
+  <g filter="url(#bulanik)">
+    <path class="duman" d="M92,70 C250,70 350,66 630,68"/>
+    <path class="duman" d="M92,100 C230,100 300,92 380,92 C470,92 540,100 630,100"/>
+    <path class="duman" d="M92,125 C200,125 250,118 330,114 C430,112 520,124 630,126"/>
+    <path class="duman" d="M92,145 C200,145 240,134 300,132 C400,130 500,148 630,150"/>
+    <path class="duman" d="M92,165 L244,165"/>
+    <path class="duman" d="M526,165 C560,165 590,168 630,166"/>
+    <path class="duman" d="M92,185 C200,185 240,196 300,198 C400,200 500,182 630,180"/>
+    <path class="duman" d="M92,205 C230,205 300,212 380,212 C470,212 540,205 630,205"/>
+    <path class="duman" d="M92,235 C250,235 350,238 630,236"/>
+    <path class="duman" d="M92,265 L630,265"/>
+  </g>
+
+  <!-- Kanat profili -->
+  <path transform="translate(250,165) scale(0.9,0.8)" d="M0,0 C2,-22 40,-30 90,-30 C170,-30 250,-10 300,0 C250,10 170,30 90,30 C40,30 2,22 0,0Z" fill="url(#kanat)" stroke="#fff" stroke-width="2"/>
+
+  <!-- Duman tırmığı -->
+  <rect x="68" y="50" width="12" height="232" rx="4" fill="#dbeafe"/>
+  <g fill="#93c5fd">
+    <rect x="80" y="67" width="12" height="6" rx="2"/><rect x="80" y="97" width="12" height="6" rx="2"/>
+    <rect x="80" y="122" width="12" height="6" rx="2"/><rect x="80" y="142" width="12" height="6" rx="2"/>
+    <rect x="80" y="162" width="12" height="6" rx="2"/><rect x="80" y="182" width="12" height="6" rx="2"/>
+    <rect x="80" y="202" width="12" height="6" rx="2"/><rect x="80" y="232" width="12" height="6" rx="2"/>
+    <rect x="80" y="262" width="12" height="6" rx="2"/>
+  </g>
+  <rect x="58" y="282" width="32" height="14" rx="4" fill="#93c5fd"/>
+
+  <!-- Kamera -->
+  <g transform="translate(548,22)">
+    <rect x="14" y="0" width="20" height="10" rx="3" fill="#bcd5fb"/>
+    <rect x="0" y="8" width="56" height="36" rx="8" fill="#dbeafe"/>
+    <circle cx="28" cy="26" r="12" fill="#0a1f44" stroke="#93c5fd" stroke-width="3"/>
+    <circle cx="32" cy="22" r="3" fill="#dbeafe"/>
+  </g>
+</svg>
