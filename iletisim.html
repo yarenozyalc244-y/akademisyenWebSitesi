@@ -107,7 +107,7 @@
   </nav>
 
   <!-- ================= SAYFA BAŞLIĞI ================= -->
-  <header class="sayfa-basligi">
+    <header class="sayfa-basligi">
     <div class="bulut bulut-1" aria-hidden="true"></div>
     <div class="bulut bulut-2" aria-hidden="true"></div>
     <div class="container position-relative">
@@ -120,6 +120,7 @@
       <h1 class="sayfa-basligi-yazi">İletişim</h1>
       <p class="sayfa-basligi-aciklama">Mesajınızı yazın, kağıt uçakla yola çıksın</p>
     </div>
+    <!-- Pist ve kalkış yapan uçak -->
     <div class="pist" aria-hidden="true"><span class="pist-isiklari"></span></div>
     <div class="kalkis-ucagi" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></div>
   </header>
@@ -128,15 +129,14 @@
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-5">
-          <div class="iletisim-bilgisi egim-efekti belirecek"><span class="iletisim-ikonu"><i class="bi bi-geo-alt"></i></span><div><h3>Adres</h3><p>Havacılık ve Uzay Bilimleri Fakültesi, B Blok, Oda 214, Örnek Teknik Üniversitesi, Ankara</p></div></div>
-          <div class="iletisim-bilgisi egim-efekti belirecek"><span class="iletisim-ikonu"><i class="bi bi-envelope"></i></span><div><h3>E-posta</h3><p><a href="mailto:deniz.yildirim@ornekuniversite.edu.tr">deniz.yildirim@ornekuniversite.edu.tr</a></p></div></div>
-          <div class="iletisim-bilgisi egim-efekti belirecek"><span class="iletisim-ikonu"><i class="bi bi-telephone"></i></span><div><h3>Telefon</h3><p>+90 (312) 000 00 00</p></div></div>
-          <div class="iletisim-bilgisi egim-efekti belirecek"><span class="iletisim-ikonu"><i class="bi bi-clock"></i></span><div><h3>Ofis Saatleri</h3><p>Salı 14:00–16:00 · Perşembe 10:00–12:00</p></div></div>
+          <div class="iletisim-bilgisi egim-efekti belirecek"><span class="iletisim-ikonu"><i class="bi bi-geo-alt"></i></span><div><h3>Adres</h3><p>Samsun Üniversitesi, Özdemir Bayraktar Havacılık ve Uzay Bilimleri Fakültesi, Havacılık ve Uzay Mühendisliği Bölümü, Samsun</p></div></div>
+          <div class="iletisim-bilgisi egim-efekti belirecek"><span class="iletisim-ikonu"><i class="bi bi-envelope"></i></span><div><h3>E-posta</h3><p><a href="mailto:gokcen.jurnal@samsun.edu.tr">gokcen.jurnal@samsun.edu.tr</a></p></div></div>
+          <div class="iletisim-bilgisi egim-efekti belirecek"><span class="iletisim-ikonu"><i class="bi bi-telephone"></i></span><div><h3>İş Telefonu</h3><p><a href="tel:+903623130055">+90 (362) 313 00 55</a> · Dahili 2129</p></div></div>
+          <div class="iletisim-bilgisi egim-efekti belirecek"><span class="iletisim-ikonu"><i class="bi bi-globe"></i></span><div><h3>Akademik Profil</h3><p><a href="https://avesis.samsun.edu.tr/gokcen.jurnal" target="_blank" rel="noopener">avesis.samsun.edu.tr/gokcen.jurnal</a></p></div></div>
           <div class="akademik-profiller belirecek">
-            <a href="#" class="profil-baglantisi" title="Google Akademik"><i class="bi bi-google"></i></a>
-            <a href="#" class="profil-baglantisi" title="ORCID"><i class="bi bi-person-badge"></i></a>
-            <a href="#" class="profil-baglantisi" title="ResearchGate"><i class="bi bi-journal-bookmark"></i></a>
-            <a href="#" class="profil-baglantisi" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="https://orcid.org/0009-0008-7311-4099" class="profil-baglantisi" title="ORCID: 0009-0008-7311-4099" target="_blank" rel="noopener"><i class="bi bi-person-badge"></i></a>
+            <a href="https://avesis.samsun.edu.tr/gokcen.jurnal" class="profil-baglantisi" title="AVESİS" target="_blank" rel="noopener"><i class="bi bi-journal-bookmark"></i></a>
+            <a href="mailto:gokcen.jurnal@samsun.edu.tr" class="profil-baglantisi" title="E-posta"><i class="bi bi-envelope"></i></a>
           </div>
         </div>
         <div class="col-lg-7">
@@ -159,8 +159,8 @@
                 <label for="konu" class="form-label form-etiketi">Konu</label>
                 <select class="form-select form-alani" id="konu" required>
                   <option value="" selected disabled>Bir konu seçin…</option>
-                  <option>Ders hakkında soru</option>
-                  <option>Tez / proje danışmanlığı</option>
+                  <option>Yayınlar hakkında soru</option>
+                  <option>Projeler hakkında bilgi</option>
                   <option>Araştırma iş birliği</option>
                   <option>Diğer</option>
                 </select>
@@ -183,7 +183,7 @@
         </div>
       </div>
       <div class="harita-kutusu belirecek">
-        <iframe class="harita" src="https://www.google.com/maps?q=Ankara&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ofis konumu haritası"></iframe>
+        <iframe class="harita" src="https://www.google.com/maps?q=Samsun+%C3%9Cniversitesi+Havac%C4%B1l%C4%B1k+ve+Uzay+Bilimleri+Fak%C3%BCltesi&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ofis konumu haritası"></iframe>
       </div>
     </div>
   </main>
