@@ -310,6 +310,7 @@ svg use { pointer-events: none; }
 .dag-katmani { position: absolute; left: 0; bottom: -1px; width: 100%; pointer-events: none; }
 .dag-uzak { height: 210px; }
 .dag-uzak path { fill: rgba(30, 79, 174, 0.45); }
+.dag-uzak .kar { fill: rgba(255, 255, 255, 0.4); }
 .dag-orta { height: 170px; }
 .dag-orta path { fill: rgba(22, 63, 143, 0.75); }
 .dag-yakin { height: 110px; }
@@ -662,8 +663,28 @@ svg use { pointer-events: none; }
 .form-alani { border-radius: 12px; padding: 12px 16px; border: 2px solid var(--yumusak-zemin); background-color: var(--zemin); }
 .form-alani:focus { border-color: var(--ana-renk); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12); background-color: var(--kart-zemini); }
 .ucan-kagit-ucak { position: fixed; z-index: 3000; font-size: 2.2rem; color: var(--ana-renk); pointer-events: none; filter: drop-shadow(0 6px 8px rgba(10, 31, 68, 0.3)); }
-.harita-kutusu { margin-top: 40px; border-radius: var(--kose); overflow: hidden; box-shadow: var(--golge); }
+/* Harita çerçevesi: başlık şeridi + kenarlıklı iç pencere */
+.harita-kutusu {
+  margin-top: 40px;
+  padding: 16px;
+  border-radius: var(--kose);
+  background-color: var(--kart-zemini);
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  box-shadow: var(--golge);
+}
+.harita-basligi { display: flex; align-items: center; gap: 16px; padding: 4px 6px 16px; }
+.harita-basligi h2 { font-size: 1.15rem; margin: 0 0 2px; }
+.harita-basligi p { margin: 0; font-size: 0.9rem; }
+.harita-baglantisi { margin-left: auto; flex-shrink: 0; padding: 8px 16px; border-radius: 50px; background-color: var(--yumusak-zemin); font-weight: 600; font-size: 0.88rem; }
+.harita-baglantisi:hover { background-color: var(--ana-renk); color: var(--beyaz); }
+.harita-baglantisi i { margin-left: 4px; }
+.harita-cercevesi { border-radius: 14px; overflow: hidden; border: 4px solid var(--yumusak-zemin); }
 .harita { width: 100%; height: 380px; border: 0; display: block; }
+@media (max-width: 575.98px) {
+  .harita-basligi { flex-wrap: wrap; }
+  .harita-baglantisi { margin-left: 0; }
+  .harita { height: 300px; }
+}
 
 /* ---------- 18) AKROBASİ ALANI: takla atan uçak ---------- */
 .akrobasi-alani {
@@ -1062,8 +1083,9 @@ html.ucak-imlec-acik iframe { cursor: auto !important; }
   animation: none;
 }
 [data-tema="koyu"] .bulut { background-color: rgba(170, 195, 235, 0.22); }
-[data-tema="koyu"] .dag-uzak path { fill: rgba(30, 58, 138, 0.5); }
+[data-tema="koyu"] .dag-uzak path { fill: rgba(96, 140, 230, 0.3); }
 [data-tema="koyu"] .dag-orta path { fill: #102552; }
+[data-tema="koyu"] .dag-uzak .kar { fill: rgba(219, 234, 254, 0.2); }
 [data-tema="koyu"] .afis-ucagi,
 [data-tema="koyu"] .hat-ucagi,
 [data-tema="koyu"] .pist-ucagi { color: var(--acik-gok); }
@@ -1076,6 +1098,8 @@ html.ucak-imlec-acik iframe { cursor: auto !important; }
 [data-tema="koyu"] .yayin-arama-kutusu::placeholder { color: #6f86ab; }
 [data-tema="koyu"] .form-basari-mesaji { background-color: #0e3a2a; color: #bdf0d3; border-color: #1c6b48; }
 [data-tema="koyu"] .harita { filter: invert(90%) hue-rotate(180deg) saturate(0.6) brightness(0.95); }
+[data-tema="koyu"] .harita-baglantisi { color: #8ab8ff; }
+[data-tema="koyu"] .harita-baglantisi:hover { color: var(--beyaz); }
 
 [data-tema="koyu"] .ucak-penceresi {
   box-shadow:
@@ -1089,7 +1113,7 @@ html.ucak-imlec-acik iframe { cursor: auto !important; }
 [data-tema="koyu"] .pencere-storu { background: repeating-linear-gradient(180deg, #2c3d5c 0 16px, #233250 16px 18px); }
 [data-tema="koyu"] .pencere-storu::after { background-color: #4a6290; }
 
-[data-tema="koyu"] main a:not(.btn):not(.sayfa-karti):not(.profil-baglantisi),
+[data-tema="koyu"] main a:not(.btn):not(.sayfa-karti):not(.profil-baglantisi):not(.harita-baglantisi),
 [data-tema="koyu"] .ozgecmis-alt-basligi i,
 [data-tema="koyu"] .zaman-tarihi,
 [data-tema="koyu"] .yayin-ikonu,
@@ -1101,3 +1125,138 @@ html.ucak-imlec-acik iframe { cursor: auto !important; }
 [data-tema="koyu"] .zaman-noktasi { border-color: var(--acik-gok); }
 [data-tema="koyu"] .tur-proje { background-color: #34508a; }
 [data-tema="koyu"] .afis { border-color: #2f5596; }
+
+/* ---------- 27) UZAY TEMASI (öğeler js/script.js → uzayTemasiniEkle ile eklenir) ---------- */
+.kayan-yildiz,
+.uydu,
+.halkali-gezegen,
+.roket-kalkisi { position: absolute; pointer-events: none; }
+
+/* Kayan yıldızlar: arada bir gökyüzünü çapraz geçer */
+.kayan-yildiz {
+  width: 150px; height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ffffff, rgba(255, 255, 255, 0));
+  opacity: 0;
+  transform-origin: left center;
+  animation: kayanYildiz 9s ease-in infinite;
+}
+.kayan-yildiz::before {
+  content: "";
+  position: absolute;
+  left: -3px; top: -3px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 0 12px 4px rgba(219, 234, 254, 0.85);
+}
+.ky-1 { top: 14%; left: 30%; animation-delay: 1.5s; }
+.ky-2 { top: 30%; left: 62%; animation-duration: 11s; animation-delay: 5.5s; }
+.ky-3 { top: 6%;  left: 86%; animation-duration: 13s; animation-delay: 9s; }
+.ky-lacivert { top: 18%; left: 78%; animation-duration: 15s; animation-delay: 4s; }
+@keyframes kayanYildiz {
+  0%   { opacity: 0; transform: rotate(-24deg) translateX(0); }
+  2%   { opacity: 1; }
+  9%   { opacity: 0; transform: rotate(-24deg) translateX(-300px); }
+  100% { opacity: 0; transform: rotate(-24deg) translateX(-300px); }
+}
+
+/* Uydu: gökyüzünü yavaşça geçer, ışığı yanıp söner */
+.uydu {
+  top: 10%; left: 0;
+  width: 46px; height: 46px;
+  color: #dbeafe;
+  opacity: 0.9;
+  animation: uyduGecisi 46s linear infinite;
+  animation-delay: -14s;
+}
+.uydu svg { width: 100%; height: 100%; display: block; animation: uyduSallanmasi 8s ease-in-out infinite; }
+.uydu-isigi { animation: uyduIsigi 1.2s steps(2) infinite; }
+@keyframes uyduGecisi {
+  from { transform: translate(-10vw, 40px); }
+  to   { transform: translate(110vw, -30px); }
+}
+@keyframes uyduSallanmasi { 50% { transform: rotate(16deg); } }
+@keyframes uyduIsigi { 50% { opacity: 0.15; } }
+.sayfa-basligi .uydu { top: 22%; animation-duration: 36s; }
+
+/* Halkalı gezegen: yalnızca karanlık modda ("gece uçuşu") görünür */
+.halkali-gezegen {
+  display: none;
+  top: 15%; left: 47%;
+  width: 78px; height: 78px;
+  animation: gezegenSuzulmesi 9s ease-in-out infinite;
+}
+.halkali-gezegen svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 14px rgba(147, 197, 253, 0.45)); }
+.sayfa-basligi .halkali-gezegen { top: 26%; left: auto; right: 16%; width: 60px; height: 60px; }
+[data-tema="koyu"] .halkali-gezegen { display: block; }
+@keyframes gezegenSuzulmesi { 50% { transform: translateY(-10px) rotate(-6deg); } }
+
+/* Roket kalkışı: dağların arkasından yükselir, arkasında duman izi bırakır */
+.roket-kalkisi { left: 57%; bottom: -90px; width: 34px; height: 0; }
+.roket {
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 34px; height: 72px;
+  animation: roketYukselisi 18s infinite, roketSonmesi 18s infinite;
+  animation-delay: 2.5s;
+}
+.roket svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 4px 6px rgba(10, 31, 68, 0.35)); }
+.roket-alevi { transform-box: fill-box; transform-origin: top center; animation: alevTitresimi 0.12s ease-in-out infinite alternate; }
+.roket-izi {
+  position: absolute;
+  left: 50%; bottom: 0;
+  width: 14px; height: 220vh;
+  margin-left: -7px;
+  border-radius: 10px;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.75));
+  filter: blur(3px);
+  transform-origin: bottom center;
+  transform: scaleY(0);
+  animation: roketIzi 18s infinite;
+  animation-delay: 2.5s;
+}
+/* Roket ekranın çok üstüne kadar uçar; bu arada kendisi de söner, böylece hiçbir ekran
+   boyunda gökyüzünde asılı kalmaz. Döngü başında görünmez hâlde dağların altına döner. */
+@keyframes roketYukselisi {
+  0%        { transform: translateY(0); animation-timing-function: ease-in; }
+  32%, 100% { transform: translateY(-220vh); }
+}
+@keyframes roketSonmesi {
+  0%, 20%   { opacity: 1; }
+  28%, 100% { opacity: 0; }
+}
+@keyframes roketIzi {
+  0%   { transform: scaleY(0); opacity: 1; animation-timing-function: ease-in; }
+  32%  { transform: scaleY(1); opacity: 0.9; }
+  50%  { transform: scaleY(1); opacity: 0; }
+  100% { transform: scaleY(0); opacity: 0; }
+}
+@keyframes alevTitresimi { to { transform: scaleY(1.35); } }
+
+/* Lacivert bölümlerde (kariyer rotası, alt bilgi) parıldayan yıldız alanı */
+.rota-bolumu::before,
+.alt-bilgi::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 24px 34px, #fff, transparent),
+    radial-gradient(1px 1px at 96px 86px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 170px 44px, #dbe7ff, transparent),
+    radial-gradient(1px 1px at 64px 160px, #fff, transparent),
+    radial-gradient(2px 2px at 214px 128px, #fff, transparent),
+    radial-gradient(1px 1px at 140px 196px, #dbe7ff, transparent);
+  background-size: 240px 220px;
+  animation: yildizParlamasi 3.5s ease-in-out infinite alternate;
+}
+.alt-bilgi::before { opacity: 0.5; animation-duration: 4.5s; }
+.rota-bolumu > .container,
+.alt-bilgi > .container { position: relative; z-index: 1; }
+
+/* Hareket azaltma tercihi olan ziyaretçiler için uzay animasyonlarını kapat */
+@media (prefers-reduced-motion: reduce) {
+  .kayan-yildiz, .uydu, .roket-kalkisi { display: none; }
+  .halkali-gezegen, .rota-bolumu::before, .alt-bilgi::before { animation: none; }
+}

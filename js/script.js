@@ -607,9 +607,82 @@ function temaDegistiriciyiBaslat() {
 
 
 /* ---------------------------------------------------------------------
+   O) UZAY TEMASI
+   Süs öğeleri (roket kalkışı, kayan yıldızlar, uydu, halkalı gezegen)
+   her sayfada tekrar yazılmasın diye burada oluşturulur. Hepsi
+   aria-hidden'dır ve tıklamaları engellemez.
+   --------------------------------------------------------------------- */
+const ROKET_SVG =
+  '<svg viewBox="0 0 40 84">' +
+    '<path class="roket-alevi" d="M13 58 Q20 84 27 58 Z" fill="#fbbf24"/>' +
+    '<path class="roket-alevi" d="M16 58 Q20 74 24 58 Z" fill="#fff7d6"/>' +
+    '<path d="M10 40 L2 60 L11 55 Z M30 40 L38 60 L29 55 Z" fill="#93c5fd"/>' +
+    '<path d="M20 2 C31 14 32 32 30 56 L10 56 C8 32 9 14 20 2 Z" fill="#ffffff"/>' +
+    '<path d="M20 2 C26 9 29 16 30.5 24 L9.5 24 C11 16 14 9 20 2 Z" fill="#3b82f6"/>' +
+    '<circle cx="20" cy="33" r="5" fill="#0b3c8c" stroke="#93c5fd" stroke-width="2"/>' +
+    '<rect x="14" y="55" width="12" height="4" rx="1" fill="#bcd5fb"/>' +
+  '</svg>';
+
+const UYDU_SVG =
+  '<svg viewBox="0 0 64 64">' +
+    '<path d="M22 32 H26 M38 32 H42" stroke="currentColor" stroke-width="2"/>' +
+    '<rect x="3" y="26" width="19" height="12" rx="1.5" fill="#2563eb" stroke="currentColor" stroke-width="1.5"/>' +
+    '<rect x="42" y="26" width="19" height="12" rx="1.5" fill="#2563eb" stroke="currentColor" stroke-width="1.5"/>' +
+    '<path d="M9.5 26 V38 M15.5 26 V38 M48.5 26 V38 M54.5 26 V38" stroke="currentColor" stroke-width="1" opacity=".6"/>' +
+    '<rect x="26" y="23" width="12" height="18" rx="2.5" fill="currentColor"/>' +
+    '<path d="M32 23 V13" stroke="currentColor" stroke-width="1.6"/>' +
+    '<circle class="uydu-isigi" cx="32" cy="11" r="2.6" fill="#fbbf24"/>' +
+  '</svg>';
+
+const GEZEGEN_SVG =
+  '<svg viewBox="0 0 100 100">' +
+    '<defs><radialGradient id="gezegenRengi" cx=".35" cy=".3" r=".75">' +
+      '<stop offset="0" stop-color="#e0ecff"/><stop offset=".55" stop-color="#7aa7f5"/><stop offset="1" stop-color="#1e3a8a"/>' +
+    '</radialGradient></defs>' +
+    '<ellipse cx="50" cy="52" rx="46" ry="12" transform="rotate(-18 50 52)" fill="none" stroke="#bfdbfe" stroke-width="3" opacity=".55"/>' +
+    '<circle cx="50" cy="50" r="24" fill="url(#gezegenRengi)"/>' +
+    '<path d="M6.3 66.2 A46 12 -18 0 0 93.7 37.8" fill="none" stroke="#dbeafe" stroke-width="3"/>' +
+  '</svg>';
+
+function uzayOgesi(sinif, icerik) {
+  const oge = document.createElement('div');
+  oge.className = sinif;
+  oge.setAttribute('aria-hidden', 'true');
+  oge.innerHTML = icerik || '';
+  return oge;
+}
+
+function uzayTemasiniEkle() {
+  // Ana sayfa gökyüzü ve iç sayfa başlıkları: öğeler yazıların arkasında kalsın
+  // diye içerik kutusundan (.container) önce eklenir.
+  document.querySelectorAll('.karsilama-alani, .sayfa-basligi').forEach(function (gokyuzu) {
+    const icerik = gokyuzu.querySelector('.container');
+    const ekle = function (oge) { gokyuzu.insertBefore(oge, icerik); };
+
+    ekle(uzayOgesi('kayan-yildiz ky-1'));
+    ekle(uzayOgesi('kayan-yildiz ky-2'));
+    ekle(uzayOgesi('kayan-yildiz ky-3'));
+    ekle(uzayOgesi('uydu', UYDU_SVG));
+    ekle(uzayOgesi('halkali-gezegen', GEZEGEN_SVG));
+
+    // Yalnızca ana sayfada: dağların arkasından kalkan roket
+    if (gokyuzu.classList.contains('karsilama-alani')) {
+      ekle(uzayOgesi('roket-kalkisi', '<span class="roket-izi"></span><span class="roket">' + ROKET_SVG + '</span>'));
+    }
+  });
+
+  // Lacivert bölümler (kariyer rotası, alt bilgi): arada bir kayan yıldız
+  document.querySelectorAll('.rota-bolumu, .alt-bilgi').forEach(function (bolum) {
+    bolum.insertBefore(uzayOgesi('kayan-yildiz ky-lacivert'), bolum.firstChild);
+  });
+}
+
+
+/* ---------------------------------------------------------------------
    HEPSİNİ BAŞLAT
    --------------------------------------------------------------------- */
 function sablonaOzelBaslat() {
+  uzayTemasiniEkle();
   temaDegistiriciyiBaslat();
   mobilMenuyuDuzenle();
   ucakImleciniBaslat();

@@ -133,8 +133,13 @@
     </div>
 
     <!-- Kaydırınca farklı hızda hareket eden dağ katmanları -->
-    <svg class="dag-katmani dag-uzak" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 220 L0 140 L120 80 L230 130 L360 50 L480 120 L600 70 L720 130 L860 40 L980 110 L1100 60 L1220 120 L1340 70 L1440 110 L1440 220 Z"/></svg>
-    <svg class="dag-katmani dag-orta" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 220 L0 170 L160 110 L300 160 L440 100 L600 170 L760 110 L900 165 L1060 100 L1200 160 L1320 120 L1440 150 L1440 220 Z"/></svg>
+    <svg class="dag-katmani dag-uzak" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 220 L0 150 C60 120 90 82 120 80 C150 78 200 120 240 125 C290 128 320 52 360 50 C400 48 450 110 480 115 C520 118 570 72 600 70 C630 68 680 125 720 128 C770 130 820 42 860 40 C900 38 960 105 990 110 C1030 114 1070 62 1100 60 C1130 58 1190 118 1220 120 C1270 122 1310 72 1340 70 C1380 68 1420 100 1440 105 L1440 220 Z"/>
+      <!-- En yüksek iki zirvede hafif kar örtüsü -->
+      <path class="kar" d="M337 59 L348 52.7 L360 50 L372 51.2 L385 55.5 L398 62.2 L388 60 L378 64 L368 59 L356 64 L346 60 Z"/>
+      <path class="kar" d="M835 50 L848 43 L860 40 L872.5 41.3 L886 46 L900 53.3 L889 52 L879 57 L869 51 L857 57 L846 51 Z"/>
+    </svg>
+    <svg class="dag-katmani dag-orta" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 220 L0 175 C80 150 120 112 160 110 C200 108 250 160 300 162 C350 164 400 102 440 100 C480 98 550 168 600 170 C650 172 710 112 760 110 C800 108 860 162 900 165 C950 168 1010 102 1060 100 C1100 98 1160 158 1200 160 C1250 162 1290 122 1320 120 C1370 118 1410 145 1440 150 L1440 220 Z"/></svg>
     <svg class="dag-katmani dag-yakin" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 220 L0 190 C200 150 360 200 540 175 C720 150 900 205 1080 180 C1260 155 1360 190 1440 180 L1440 220 Z"/></svg>
   </section>
 
@@ -164,7 +169,18 @@
           <g class="rota-duragi" data-oran="0.47"><circle r="10"/><text y="-70" text-anchor="start"><tspan x="2" class="rota-yili">2022 – Günümüz</tspan><tspan x="2" dy="21" class="rota-detayi">Araştırma Görevlisi · Samsun Üniversitesi</tspan></text></g>
           <g class="rota-duragi" data-oran="0.70"><circle r="10"/><text y="46" text-anchor="middle"><tspan x="0" class="rota-yili">2024 – Devam ediyor</tspan><tspan x="0" dy="21" class="rota-detayi">Doktora · İTÜ</tspan></text></g>
           <g class="rota-duragi rota-simdi" data-oran="0.98"><circle r="10"/><text y="-52" text-anchor="end"><tspan x="12" class="rota-yili">2026 · Şu an</tspan><tspan x="12" dy="21" class="rota-detayi">Doktora sürüyor</tspan></text></g>
-          <g class="rota-ucagi"><use href="#jet-sekli" x="-28" y="-28" width="56" height="56"/></g>
+          <!-- Kaydırdıkça rotada ilerleyen roket (burnu sağa bakar; JS rotanın yönüne göre döndürür) -->
+          <g class="rota-ucagi rota-roketi">
+            <g transform="rotate(90) scale(.72) translate(-20 -42)">
+              <path class="roket-alevi" d="M13 58 Q20 84 27 58 Z" fill="#fbbf24"/>
+              <path class="roket-alevi" d="M16 58 Q20 74 24 58 Z" fill="#fff7d6"/>
+              <path d="M10 40 L2 60 L11 55 Z M30 40 L38 60 L29 55 Z" fill="#93c5fd"/>
+              <path d="M20 2 C31 14 32 32 30 56 L10 56 C8 32 9 14 20 2 Z" fill="#ffffff"/>
+              <path d="M20 2 C26 9 29 16 30.5 24 L9.5 24 C11 16 14 9 20 2 Z" fill="#3b82f6"/>
+              <circle cx="20" cy="33" r="5" fill="#0b3c8c" stroke="#93c5fd" stroke-width="2"/>
+              <rect x="14" y="55" width="12" height="4" rx="1" fill="#bcd5fb"/>
+            </g>
+          </g>
         </svg>
         <!-- Telefonda rota yazıları küçük kalacağı için liste olarak da gösterilir -->
         <ul class="rota-listesi d-md-none">
