@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img">
+  <title>Tırtıklı firar kenarı: kanadın arka kenarındaki dişler ve dişlerin arkasında oluşan karşıt dönen girdap çiftleri (üstten görünüş)</title>
+  <defs>
+    <linearGradient id="zemin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1f44"/><stop offset="1" stop-color="#1d4fd0"/></linearGradient>
+    <pattern id="izgara" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern>
+    <linearGradient id="kanat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bcd5fb"/></linearGradient>
+    <marker id="ok" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#dbeafe"/></marker>
+  </defs>
+  <style>
+    .akim{fill:none;stroke:#93c5fd;stroke-width:2;stroke-linecap:round;stroke-dasharray:12 8;opacity:.8;animation:akis 1.8s linear infinite}
+    .sag{fill:none;stroke:#c4b5fd;stroke-width:2;stroke-dasharray:5 4;animation:don 1.6s linear infinite;transform-box:fill-box;transform-origin:center}
+    .sol{fill:none;stroke:#c4b5fd;stroke-width:2;stroke-dasharray:5 4;animation:don 1.6s linear infinite reverse;transform-box:fill-box;transform-origin:center}
+    .etiket{font:700 12px 'Segoe UI',Arial,sans-serif;letter-spacing:1.4px;fill:#dbeafe}
+    @keyframes akis{to{stroke-dashoffset:-40}}
+    @keyframes don{to{transform:rotate(360deg)}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <rect width="640" height="320" fill="url(#zemin)"/>
+  <rect width="640" height="320" fill="url(#izgara)"/>
+
+  <!-- Serbest akım (yukarıdan aşağı) -->
+  <g stroke="#dbeafe" stroke-width="2" opacity=".75">
+    <path d="M150,10 L150,52" marker-end="url(#ok)"/><path d="M230,10 L230,52" marker-end="url(#ok)"/>
+    <path d="M310,10 L310,52" marker-end="url(#ok)"/><path d="M390,10 L390,52" marker-end="url(#ok)"/>
+    <path d="M470,10 L470,52" marker-end="url(#ok)"/>
+  </g>
+
+  <!-- Kanat planformu: büyük, belirgin tırtıklı firar kenarı -->
+  <path d="M100,84 Q100,70 114,70 L526,70 Q540,70 540,84 L540,170 L513,216 L486,170 L459,216 L432,170 L405,216 L378,170 L351,216 L324,170 L297,216 L270,170 L243,216 L216,170 L189,216 L162,170 L135,216 L108,170 L100,170 Z" fill="url(#kanat)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M102,82 L538,82" stroke="#93c5fd" stroke-width="3" opacity=".6"/>
+  <text class="etiket" x="320" y="128" text-anchor="middle" fill="#1e3a8a" style="fill:#1e3a8a">KANAT (ÜSTTEN GÖRÜNÜŞ)</text>
+
+  <!-- Dişlerin uçlarından çıkan akım -->
+  <path class="akim" d="M135,218 L135,320"/><path class="akim" d="M189,218 L189,320"/>
+  <path class="akim" d="M243,218 L243,320"/><path class="akim" d="M297,218 L297,320"/>
+  <path class="akim" d="M351,218 L351,320"/><path class="akim" d="M405,218 L405,320"/>
+  <path class="akim" d="M459,218 L459,320"/><path class="akim" d="M513,218 L513,320"/>
+
+  <!-- Her dişin iki yanında karşıt dönen girdap çifti -->
+  <g>
+    <circle class="sol" cx="122" cy="252" r="9"/><circle class="sag" cx="148" cy="252" r="9"/>
+    <circle class="sol" cx="230" cy="252" r="9"/><circle class="sag" cx="256" cy="252" r="9"/>
+    <circle class="sol" cx="338" cy="252" r="9"/><circle class="sag" cx="364" cy="252" r="9"/>
+    <circle class="sol" cx="446" cy="252" r="9"/><circle class="sag" cx="472" cy="252" r="9"/>
+  </g>
+  <text class="etiket" x="320" y="306" text-anchor="middle">TIRTIKLI FİRAR KENARI</text>
+</svg>

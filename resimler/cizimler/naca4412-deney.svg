@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img">
+  <title>Rüzgâr tünelinde NACA 4412 deneyi: daralma bölümünde hızlanan akım, test odasında hücum açılı kanat ve plazma aktüatör, genişleme (difüzör) bölümü</title>
+  <defs>
+    <linearGradient id="zemin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1f44"/><stop offset="1" stop-color="#1d4fd0"/></linearGradient>
+    <pattern id="izgara" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern>
+    <linearGradient id="kanat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bcd5fb"/></linearGradient>
+    <linearGradient id="tunel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93c5fd" stop-opacity=".16"/><stop offset=".5" stop-color="#93c5fd" stop-opacity=".05"/><stop offset="1" stop-color="#93c5fd" stop-opacity=".16"/></linearGradient>
+    <filter id="parilti" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <style>
+    .akim{fill:none;stroke:#93c5fd;stroke-width:2;stroke-linecap:round;stroke-dasharray:14 9;opacity:.8}
+    .yavas{animation:akis 3.2s linear infinite}
+    .hizli{animation:akis 1.4s linear infinite}
+    .duvar{fill:none;stroke:#dbeafe;stroke-width:3;stroke-linejoin:round}
+    .etiket{font:700 12px 'Segoe UI',Arial,sans-serif;letter-spacing:1.4px;fill:#bfdbfe}
+    .aci{font:italic 700 15px 'Segoe UI',Arial,sans-serif;fill:#dbeafe}
+    .plazma{animation:nabiz 1.6s ease-in-out infinite}
+    @keyframes akis{to{stroke-dashoffset:-46}}
+    @keyframes nabiz{50%{opacity:.4}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <rect width="640" height="320" fill="url(#zemin)"/>
+  <rect width="640" height="320" fill="url(#izgara)"/>
+
+  <!-- Tünel gövdesi: dinlenme odası → daralma → test odası → genişleme -->
+  <path d="M14,46 L104,46 C166,46 184,104 244,104 L420,104 L626,76 L626,244 L420,216 L244,216 C184,216 166,274 104,274 L14,274 Z" fill="url(#tunel)"/>
+  <path class="duvar" d="M14,46 L104,46 C166,46 184,104 244,104 L420,104 L626,76"/>
+  <path class="duvar" d="M14,274 L104,274 C166,274 184,216 244,216 L420,216 L626,244"/>
+  <!-- Test odası sınırları -->
+  <path d="M244,104 L244,216 M420,104 L420,216" stroke="#dbeafe" stroke-width="1.5" stroke-dasharray="4 5" opacity=".45"/>
+  <!-- Bal peteği / elekler -->
+  <g stroke="#bfdbfe" stroke-width="1.5" opacity=".55">
+    <path d="M40,52 L40,268"/><path d="M48,52 L48,268"/><path d="M56,52 L56,268"/>
+  </g>
+
+  <!-- Akım çizgileri: daralmada sıkışıp hızlanır, genişlemede yavaşlar -->
+  <path class="akim yavas" d="M64,84 L104,84 C160,84 186,124 244,124"/>
+  <path class="akim hizli" d="M244,124 L420,124"/>
+  <path class="akim yavas" d="M64,122 L104,122 C160,122 186,142 244,142"/>
+  <path class="akim yavas" d="M64,198 L104,198 C160,198 186,178 244,178"/>
+  <path class="akim yavas" d="M64,236 L104,236 C160,236 186,196 244,196"/>
+  <path class="akim hizli" d="M244,196 L420,196"/>
+  <path class="akim yavas" d="M420,124 C480,122 540,108 620,100"/>
+  <path class="akim yavas" d="M420,196 C480,198 540,212 620,220"/>
+  <path class="akim yavas" d="M420,160 C500,160 560,160 620,160"/>
+
+  <!-- Kanat üstünden geçen akım -->
+  <path class="akim hizli" d="M244,142 C290,140 318,132 352,136 C380,140 400,150 420,158"/>
+  <path class="akim hizli" d="M244,178 C290,178 330,180 360,176 C385,172 405,166 420,164"/>
+
+  <!-- Hücum açısı göstergesi: yatay referans ve veter uzantısı -->
+  <path d="M262,160 L416,160" stroke="#dbeafe" stroke-width="1.2" stroke-dasharray="3 4" opacity=".6"/>
+  <path d="M262,160 L414.6,186.9" stroke="#dbeafe" stroke-width="1.2" stroke-dasharray="3 4" opacity=".6"/>
+  <path d="M408,160 A146,146 0 0 1 405.8,185.4" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+  <text class="aci" x="384" y="157">α</text>
+
+  <!-- Hücum açılı kanat (NACA 4412) -->
+  <g transform="translate(262,160) rotate(10) scale(.44)">
+    <path d="M0,0 C4,-24 45,-40 100,-41 C185,-42 262,-18 300,0 C262,3 185,6 100,8 C45,9 8,10 0,0Z" fill="url(#kanat)" stroke="#fff" stroke-width="4"/>
+    <g class="plazma">
+      <path d="M14,-30 C32,-38 58,-42 90,-42" fill="none" stroke="#c4b5fd" stroke-width="22" stroke-linecap="round" filter="url(#parilti)"/>
+      <path d="M14,-30 C32,-38 58,-42 90,-42" fill="none" stroke="#ede9fe" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Bölüm adları -->
+  <text class="etiket" x="166" y="300" text-anchor="middle">DARALMA</text>
+  <text class="etiket" x="332" y="244" text-anchor="middle">TEST ODASI</text>
+  <text class="etiket" x="524" y="292" text-anchor="middle">GENİŞLEME (DİFÜZÖR)</text>
+  <text class="etiket" x="166" y="30" text-anchor="middle" opacity=".8">HIZ ↑ · BASINÇ ↓</text>
+  <text class="etiket" x="524" y="52" text-anchor="middle" opacity=".8">HIZ ↓ · BASINÇ ↑</text>
+</svg>

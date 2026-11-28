@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img">
+  <title>Dumanla akış görüntüleme: solda plazma aktüatörlü (aktif), sağda girdap üreteçli (pasif) akış kontrolü</title>
+  <defs>
+    <linearGradient id="zemin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1f44"/><stop offset="1" stop-color="#1d4fd0"/></linearGradient>
+    <pattern id="izgara" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern>
+    <linearGradient id="kanat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bcd5fb"/></linearGradient>
+    <filter id="parilti" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="bulanik" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="1.3"/></filter>
+  </defs>
+  <style>
+    .duman{fill:none;stroke:#e0ecff;stroke-width:3;stroke-linecap:round;stroke-dasharray:22 6;opacity:.8;animation:akis 2.2s linear infinite}
+    .girdap{fill:none;stroke:#e0ecff;stroke-width:2;stroke-dasharray:4 4;opacity:.7;animation:don 1.8s linear infinite;transform-box:fill-box;transform-origin:center}
+    .plazma{animation:nabiz 1.6s ease-in-out infinite}
+    .etiket{font:700 12px 'Segoe UI',Arial,sans-serif;letter-spacing:1.4px}
+    @keyframes akis{to{stroke-dashoffset:-56}}
+    @keyframes don{to{transform:rotate(360deg)}}
+    @keyframes nabiz{50%{opacity:.4}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <rect width="640" height="320" fill="url(#zemin)"/>
+  <rect width="640" height="320" fill="url(#izgara)"/>
+  <!-- Ayırıcı -->
+  <path d="M320,18 L320,302" stroke="#dbeafe" stroke-width="1.5" stroke-dasharray="5 6" opacity=".35"/>
+
+  <!-- ================= SOL: AKTİF KONTROL (plazma) ================= -->
+  <rect x="16" y="16" width="128" height="26" rx="13" fill="#0a1f44" fill-opacity=".65" stroke="#c4b5fd" stroke-opacity=".5"/>
+  <text class="etiket" x="80" y="34" text-anchor="middle" fill="#ede9fe">AKTİF · PLAZMA</text>
+  <!-- Duman tırmığı -->
+  <rect x="22" y="70" width="8" height="200" rx="3" fill="#dbeafe"/>
+  <g filter="url(#bulanik)">
+    <path class="duman" d="M32,92 C120,92 160,86 230,88 C270,90 290,96 310,100"/>
+    <path class="duman" d="M32,122 C80,122 100,116 140,112 C190,108 240,118 310,128"/>
+    <path class="duman" d="M32,150 C70,150 84,142 110,140 C160,136 230,146 310,156"/>
+    <path class="duman" d="M32,196 C90,196 140,190 200,186 C250,184 280,180 310,178"/>
+    <path class="duman" d="M32,228 C120,228 200,222 310,216"/>
+    <path class="duman" d="M32,258 C140,258 230,256 310,254"/>
+  </g>
+  <g transform="translate(70,170) rotate(8) scale(.72)">
+    <path d="M0,0 C4,-24 45,-40 100,-41 C185,-42 262,-18 300,0 C262,3 185,6 100,8 C45,9 8,10 0,0Z" fill="url(#kanat)" stroke="#fff" stroke-width="2.6"/>
+    <g class="plazma">
+      <path d="M14,-30 C32,-38 58,-42 90,-42" fill="none" stroke="#c4b5fd" stroke-width="16" stroke-linecap="round" filter="url(#parilti)"/>
+      <path d="M14,-30 C32,-38 58,-42 90,-42" fill="none" stroke="#ede9fe" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- ================= SAĞ: PASİF KONTROL (girdap üreteçleri) ================= -->
+  <rect x="336" y="16" width="190" height="26" rx="13" fill="#0a1f44" fill-opacity=".65" stroke="#93c5fd" stroke-opacity=".5"/>
+  <text class="etiket" x="431" y="34" text-anchor="middle" fill="#dbeafe">PASİF · GİRDAP ÜRETECİ</text>
+  <rect x="342" y="70" width="8" height="200" rx="3" fill="#dbeafe"/>
+  <g filter="url(#bulanik)">
+    <path class="duman" d="M352,92 C440,92 480,86 550,88 C590,90 610,96 630,100"/>
+    <path class="duman" d="M352,122 C400,122 420,116 452,112 C470,110 484,112 494,114"/>
+    <path class="duman" d="M352,150 C390,150 404,142 430,140 C446,138 458,140 470,142"/>
+    <path class="duman" d="M352,196 C410,196 460,190 520,186 C570,184 600,180 630,178"/>
+    <path class="duman" d="M352,228 C440,228 520,222 630,216"/>
+    <path class="duman" d="M352,258 C460,258 550,256 630,254"/>
+  </g>
+  <!-- Üreteçlerin arkasındaki girdaplar akımı yüzeye bağlar -->
+  <circle class="girdap" cx="510" cy="124" r="9"/>
+  <circle class="girdap" cx="546" cy="134" r="10"/>
+  <circle class="girdap" cx="584" cy="146" r="9"/>
+  <path class="duman" d="M494,114 C530,118 580,132 630,150" filter="url(#bulanik)"/>
+  <g transform="translate(390,170) rotate(8) scale(.72)">
+    <path d="M0,0 C4,-24 45,-40 100,-41 C185,-42 262,-18 300,0 C262,3 185,6 100,8 C45,9 8,10 0,0Z" fill="url(#kanat)" stroke="#fff" stroke-width="2.6"/>
+    <!-- Girdap üreteçleri (yüzeydeki küçük kanatçıklar) -->
+    <g fill="#fbbf24">
+      <path d="M78,-40 L92,-56 L96,-41 Z"/>
+      <path d="M100,-41 L114,-57 L118,-41 Z"/>
+      <path d="M122,-41 L136,-56 L140,-40 Z"/>
+    </g>
+  </g>
+</svg>
