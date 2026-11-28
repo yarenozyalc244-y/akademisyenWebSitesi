@@ -83,7 +83,7 @@
     <div class="container">
       <a class="navbar-brand logo" href="index.html">
         <span class="logo-ikon"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></span>
-        <span class="logo-yazi">Deniz Yıldırım<small>Havacılık ve Uzay Müh.</small></span>
+        <span class="logo-yazi">Gökçen Jurnal<small>Havacılık ve Uzay Müh.</small></span>
       </a>
       <div class="menu-araclari order-xl-last">
         <button type="button" class="tema-butonu" aria-label="Karanlık moda geç" title="Karanlık moda geç">
@@ -100,7 +100,7 @@
           <li class="nav-item"><a class="nav-link menu-baglanti" href="ozgecmis.html">Özgeçmiş</a></li>
           <li class="nav-item"><a class="nav-link menu-baglanti" href="akademik-calismalar.html">Akademik Çalışmalar</a></li>
           <li class="nav-item"><a class="nav-link menu-baglanti aktif" aria-current="page" href="uzmanlik-alanlari.html">Uzmanlık Alanları</a></li>
-          <li class="nav-item"><a class="nav-link menu-baglanti" href="dersler.html">Dersler</a></li>
+          <li class="nav-item"><a class="nav-link menu-baglanti" href="projeler.html">Projeler</a></li>
           <li class="nav-item"><a class="nav-link menu-baglanti" href="iletisim.html">İletişim</a></li>
         </ul>
       </div>
@@ -115,11 +115,11 @@
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb yol-haritasi">
           <li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Özgeçmiş</li>
+          <li class="breadcrumb-item active" aria-current="page">Uzmanlık Alanları</li>
         </ol>
       </nav>
-      <h1 class="sayfa-basligi-yazi">Özgeçmiş</h1>
-      <p class="sayfa-basligi-aciklama">Eğitim hayatı, akademik görevler ve araştırmacı bilgileri</p>
+      <h1 class="sayfa-basligi-yazi">Uzmanlık Alanları</h1>
+      <p class="sayfa-basligi-aciklama">Araştırma konuları ve yetkinlikler</p>
     </div>
     <!-- Pist ve kalkış yapan uçak -->
     <div class="pist" aria-hidden="true"><span class="pist-isiklari"></span></div>
@@ -128,104 +128,127 @@
 
   <main class="bolum">
     <div class="container">
-      <div class="row g-5">
-        <div class="col-lg-8">
-        <div class="afisli-baslik belirecek">
-          <div class="afis-grubu">
-            <span class="afis-ucagi"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></span>
-            <span class="afis-ipi"></span>
-            <h2 class="afis">Akademik Görevler</h2>
-          </div>
-        </div>
-          <!-- Kaydırdıkça uçak bu çizgi boyunca aşağı iner -->
-          <div class="zaman-hatti">
-            <span class="hat-dolgusu"></span>
-            <span class="hat-ucagi"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></span>
-            <div class="zaman-ogesi belirecek">
-              <span class="zaman-noktasi"></span>
-              <div class="zaman-karti">
-                <span class="zaman-tarihi">2022 – Günümüz</span>
-                <h3 class="zaman-basligi">Araştırma Görevlisi</h3>
-                <p class="zaman-kurumu">Samsun Üniversitesi, Özdemir Bayraktar Havacılık ve Uzay Bilimleri Fakültesi, Havacılık ve Uzay Mühendisliği Bölümü</p>
-                <p class="zaman-aciklamasi">Plazma aktüatörlerle akış kontrolü ve deneysel aerodinamik alanlarında TÜBİTAK ve BAP destekli projelerde görev.</p>
-              </div>
+      <p class="giris-yazisi belirecek">Çalışmalarım, havacılık araçlarında aerodinamik performansı artırmaya yönelik aktif ve pasif akış kontrol yöntemlerine odaklanır. Rüzgâr tüneli deneyleri ve akış görüntüleme teknikleriyle, özellikle DBD plazma aktüatörlerin kanat profilleri üzerindeki etkilerini inceliyorum.</p>
+      <!-- Kart görselleri resimler/cizimler/ klasöründeki çizimlerdir; gerçek fotoğraf kullanmak için src değerini resimler/....jpg yapmanız yeterli -->
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="uzmanlik-karti egim-efekti belirecek">
+            <figure class="uzmanlik-gorseli"><img src="resimler/cizimler/plazma-akis-kontrolu.svg" alt="" width="640" height="320" loading="lazy"></figure>
+            <span class="uzmanlik-ikonu"><i class="bi bi-lightning-charge"></i></span>
+            <h3 class="uzmanlik-basligi">Plazma Aktüatörlerle Akış Kontrolü</h3>
+            <p class="uzmanlik-yazisi">DBD plazma aktüatörlerle ayrılma kontrolü ve firar kenarında iz (wake) manipülasyonu.</p>
+            <div class="beceri-etiketleri">
+              <span class="beceri-etiketi">DBD Plazma</span>
+              <span class="beceri-etiketi">Ayrılma Kontrolü</span>
+              <span class="beceri-etiketi">NACA 0018</span>
             </div>
           </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="uzmanlik-karti egim-efekti belirecek">
+            <figure class="uzmanlik-gorseli"><img src="resimler/cizimler/dusuk-reynolds.svg" alt="" width="640" height="320" loading="lazy"></figure>
+            <span class="uzmanlik-ikonu"><i class="bi bi-wind"></i></span>
+            <h3 class="uzmanlik-basligi">Düşük Reynolds Sayısı Aerodinamiği</h3>
+            <p class="uzmanlik-yazisi">Farklı kamburluk ve kalınlıktaki kanat profilleri ile yunuslama hareketi yapan kanatlar etrafındaki akış.</p>
+            <div class="beceri-etiketleri">
+              <span class="beceri-etiketi">NACA 4412</span>
+              <span class="beceri-etiketi">Kanat Profili</span>
+              <span class="beceri-etiketi">Yunuslama</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="uzmanlik-karti egim-efekti belirecek">
+            <figure class="uzmanlik-gorseli"><img src="resimler/cizimler/saganak.svg" alt="" width="640" height="320" loading="lazy"></figure>
+            <span class="uzmanlik-ikonu"><i class="bi bi-tornado"></i></span>
+            <h3 class="uzmanlik-basligi">Sağanak Etkilerinin Hafifletilmesi</h3>
+            <p class="uzmanlik-yazisi">Girdap sağanağı karşılaşmalarında plazma aktüatörlerin sağanak etkilerini azaltma potansiyeli (yüksek lisans tezi).</p>
+            <div class="beceri-etiketleri">
+              <span class="beceri-etiketi">Girdap Sağanağı</span>
+              <span class="beceri-etiketi">Gust Mitigation</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="uzmanlik-karti egim-efekti belirecek">
+            <figure class="uzmanlik-gorseli"><img src="resimler/cizimler/akis-goruntuleme.svg" alt="" width="640" height="320" loading="lazy"></figure>
+            <span class="uzmanlik-ikonu"><i class="bi bi-camera"></i></span>
+            <h3 class="uzmanlik-basligi">Akış Görüntüleme</h3>
+            <p class="uzmanlik-yazisi">Duman tırmığı geliştirme, dumanla akış görüntüleme ve deneysel verilerin görüntü işleme ile analizi.</p>
+            <div class="beceri-etiketleri">
+              <span class="beceri-etiketi">Duman Tırmığı</span>
+              <span class="beceri-etiketi">Görüntü İşleme</span>
+              <span class="beceri-etiketi">Rüzgâr Tüneli</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="uzmanlik-karti egim-efekti belirecek">
+            <figure class="uzmanlik-gorseli"><img src="resimler/cizimler/pasif-akis-kontrolu.svg" alt="" width="640" height="320" loading="lazy"></figure>
+            <span class="uzmanlik-ikonu"><i class="bi bi-grid-3x3-gap"></i></span>
+            <h3 class="uzmanlik-basligi">Pasif Akış Kontrolü</h3>
+            <p class="uzmanlik-yazisi">Tırtıklı firar kenarı, dimple yapıları ve pürüzlülük elemanlarının aerodinamik etkileri ile girdap kaynaklı titreşim kontrolü.</p>
+            <div class="beceri-etiketleri">
+              <span class="beceri-etiketi">Tırtıklı Firar Kenarı</span>
+              <span class="beceri-etiketi">Dimple</span>
+              <span class="beceri-etiketi">Girdap Kaynaklı Titreşim</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="uzmanlik-karti egim-efekti belirecek">
+            <figure class="uzmanlik-gorseli"><img src="resimler/cizimler/yapay-zeka.svg" alt="" width="640" height="320" loading="lazy"></figure>
+            <span class="uzmanlik-ikonu"><i class="bi bi-cpu"></i></span>
+            <h3 class="uzmanlik-basligi">Yapay Zeka ve Öğrenme</h3>
+            <p class="uzmanlik-yazisi">Yapay zeka, bilgisayarda öğrenme ve örüntü tanıma.</p>
+            <div class="beceri-etiketleri">
+              <span class="beceri-etiketi">Yapay Zeka</span>
+              <span class="beceri-etiketi">Örüntü Tanıma</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
-        <div class="afisli-baslik belirecek">
-          <div class="afis-grubu">
-            <span class="afis-ucagi"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></span>
-            <span class="afis-ipi"></span>
-            <h2 class="afis">Eğitim</h2>
-          </div>
-        </div>
-          <div class="zaman-hatti">
-            <span class="hat-dolgusu"></span>
-            <span class="hat-ucagi"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#jet-sekli"></use></svg></span>
-            <div class="zaman-ogesi belirecek">
-              <span class="zaman-noktasi"></span>
-              <div class="zaman-karti">
-                <span class="zaman-tarihi">2024 – Devam Ediyor</span>
-                <h3 class="zaman-basligi">Doktora</h3>
-                <p class="zaman-kurumu">İstanbul Teknik Üniversitesi, Türkiye</p>
-              </div>
-            </div>
-            <div class="zaman-ogesi belirecek">
-              <span class="zaman-noktasi"></span>
-              <div class="zaman-karti">
-                <span class="zaman-tarihi">2021 – 2024</span>
-                <h3 class="zaman-basligi">Yüksek Lisans</h3>
-                <p class="zaman-kurumu">İstanbul Teknik Üniversitesi, Lisansüstü Eğitim Enstitüsü</p>
-                <p class="zaman-aciklamasi">Tez: Plazma aktüatörlerin sağanak etkilerinin hafifletilmesi için potansiyel kullanımının araştırılması (2024)</p>
-              </div>
-            </div>
-            <div class="zaman-ogesi belirecek">
-              <span class="zaman-noktasi"></span>
-              <div class="zaman-karti">
-                <span class="zaman-tarihi">2017 – 2021</span>
-                <h3 class="zaman-basligi">Lisans</h3>
-                <p class="zaman-kurumu">Samsun Üniversitesi, Türkiye</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
+      <!-- Veri tabanlarındaki araştırma alanı sınıflandırmaları -->
+      <div class="row g-4 mt-2">
         <div class="col-lg-4">
-          <aside class="yan-sutun">
-            <div class="yan-kutu belirecek">
-              <h3 class="yan-kutu-basligi"><i class="bi bi-person-badge"></i> Araştırmacı Kimlikleri</h3>
-              <ul class="dil-listesi">
-                <li><i class="bi bi-airplane-fill"></i>ORCID: <a href="https://orcid.org/0009-0008-7311-4099" target="_blank" rel="noopener">0009-0008-7311-4099</a></li>
-                <li><i class="bi bi-airplane-fill"></i>YÖKSİS Araştırmacı ID: 365019</li>
-                <li><i class="bi bi-airplane-fill"></i>AVESİS: <a href="https://avesis.samsun.edu.tr/gokcen.jurnal" target="_blank" rel="noopener">avesis.samsun.edu.tr/gokcen.jurnal</a></li>
-              </ul>
+          <div class="yan-kutu belirecek h-100">
+            <h3 class="yan-kutu-basligi"><i class="bi bi-bookmark-star-fill"></i> AVESİS Araştırma Alanları</h3>
+            <div class="beceri-etiketleri">
+              <span class="beceri-etiketi">Mühendislik ve Teknoloji</span>
+              <span class="beceri-etiketi">Havacılık Mühendisliği</span>
+              <span class="beceri-etiketi">Gazlar, Plazmalar ve Elektriksel Boşalmalar Fiziği</span>
+              <span class="beceri-etiketi">Enerji</span>
+              <span class="beceri-etiketi">Yapay Zeka</span>
+              <span class="beceri-etiketi">Bilgisayarda Öğrenme ve Örüntü Tanıma</span>
+              <span class="beceri-etiketi">Makina Mühendisliği</span>
             </div>
-            <div class="yan-kutu belirecek">
-              <h3 class="yan-kutu-basligi"><i class="bi bi-bar-chart-fill"></i> Metrikler</h3>
-              <div class="odul-ogesi"><span class="odul-madalyasi">9</span><p>Yayın (AVESİS)</p></div>
-              <div class="odul-ogesi"><span class="odul-madalyasi">2</span><p>Hakemli dergi makalesi</p></div>
-              <div class="odul-ogesi"><span class="odul-madalyasi">6</span><p>Bilimsel toplantı bildirisi</p></div>
-              <div class="odul-ogesi"><span class="odul-madalyasi">6</span><p>Desteklenen proje</p></div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="yan-kutu belirecek h-100">
+            <h3 class="yan-kutu-basligi"><i class="bi bi-globe2"></i> WoS Araştırma Alanları</h3>
+            <div class="beceri-etiketleri">
+              <span class="beceri-etiketi">Mühendislik, Havacılık</span>
+              <span class="beceri-etiketi">Fizik, Sıvı ve Plazmalar</span>
+              <span class="beceri-etiketi">Bilgisayar Bilimi, Yapay Zeka</span>
             </div>
-            <div class="yan-kutu belirecek">
-              <h3 class="yan-kutu-basligi"><i class="bi bi-tags-fill"></i> Araştırma Alanları</h3>
-              <div class="beceri-etiketleri">
-                <span class="beceri-etiketi">Havacılık Mühendisliği</span>
-                <span class="beceri-etiketi">Plazma Aktüatörler</span>
-                <span class="beceri-etiketi">Akış Kontrolü</span>
-                <span class="beceri-etiketi">Gazlar, Plazmalar ve Elektriksel Boşalmalar Fiziği</span>
-                <span class="beceri-etiketi">Enerji</span>
-                <span class="beceri-etiketi">Yapay Zeka</span>
-                <span class="beceri-etiketi">Bilgisayarda Öğrenme ve Örüntü Tanıma</span>
-                <span class="beceri-etiketi">Makina Mühendisliği</span>
-              </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="yan-kutu belirecek h-100">
+            <h3 class="yan-kutu-basligi"><i class="bi bi-search"></i> Scopus Araştırma Alanları</h3>
+            <div class="beceri-etiketleri">
+              <span class="beceri-etiketi">Uzay Mühendisliği</span>
+              <span class="beceri-etiketi">Yapay Zeka</span>
+              <span class="beceri-etiketi">Otomotiv Mühendisliği</span>
             </div>
-            <a href="belgeler/gokcen-jurnal-ozgecmis.pdf" class="btn ana-buton ucan-ikonlu w-100" download>Özgeçmişi İndir (PDF) <i class="bi bi-download"></i></a>
-          </aside>
+          </div>
         </div>
       </div>
     </div>
   </main>
+
 
 
   <!-- ================= ALT BİLGİ ================= -->
