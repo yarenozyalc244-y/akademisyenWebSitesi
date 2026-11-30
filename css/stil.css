@@ -1039,6 +1039,39 @@ html.ucak-imlec-acik iframe { cursor: auto !important; }
 .kaydirildi .tema-butonu .tema-gunes { color: #f59e0b; }
 .ust-menu.menu-acik .tema-butonu { background-color: rgba(255, 255, 255, 0.16); }
 
+/* Dil düğmesi (TR / EN): tema düğmesinin sağında, onunla aynı görünümde */
+.dil-butonu {
+  width: 46px; height: 46px;
+  border: none;
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.16);
+  color: var(--beyaz);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  transition: var(--gecis);
+}
+.dil-butonu:hover { transform: translateY(-2px) rotate(8deg); }
+.dil-kodu { display: inline-block; }
+.dil-butonu.donuyor .dil-kodu { animation: dilDonusu 0.5s cubic-bezier(0.3, 0.7, 0.3, 1.3); }
+@keyframes dilDonusu {
+  from { transform: rotateY(180deg) scale(0.6); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+.kaydirildi .dil-butonu { background-color: var(--yumusak-zemin); color: var(--ana-renk); }
+.ust-menu.menu-acik .dil-butonu { background-color: rgba(255, 255, 255, 0.16); color: var(--beyaz); }
+@media (prefers-reduced-motion: reduce) {
+  .dil-butonu.donuyor .dil-kodu { animation: none; }
+}
+/* Dar telefonlarda logo ve üç düğme yan yana sığsın */
+@media (max-width: 399.98px) {
+  .menu-araclari { gap: 6px; }
+  .tema-butonu, .dil-butonu { width: 40px; height: 40px; border-radius: 12px; }
+}
+
+/* İngilizce seçiliyken çeviri uygulanana kadar sayfa bir an Türkçe görünmesin */
+html.dil-bekleniyor body { visibility: hidden; }
+
 ::view-transition-old(root),
 ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
@@ -1267,8 +1300,42 @@ html.ucak-imlec-acik iframe { cursor: auto !important; }
 .rota-bolumu > .container,
 .alt-bilgi > .container { position: relative; z-index: 1; }
 
+/* Akademik Çalışmalar kartlarının sağ üst köşesinde süzülen astronot */
+.astronotlu-kartlar .yayin-karti { position: relative; }
+.kart-astronotu {
+  position: absolute;
+  top: 12px; right: 14px;
+  z-index: 2;
+  width: 46px; height: 52px;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(3, 10, 26, 0.45));
+  animation: astronotSuzulmesi 6s ease-in-out infinite;
+  transition: translate 0.5s ease;
+}
+.kart-astronotu svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.astronot-kolu {
+  transform-box: view-box;
+  transform-origin: 49.5px 33px;
+  animation: kolSallanmasi 3s ease-in-out infinite;
+}
+.yayin-karti:hover .kart-astronotu { translate: 0 -8px; }
+.yayin-karti:hover .astronot-kolu { animation: elSallama 0.45s ease-in-out infinite alternate; }
+@keyframes astronotSuzulmesi {
+  0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+  25%      { transform: translate(-4px, -6px) rotate(3deg); }
+  50%      { transform: translate(-1px, -10px) rotate(10deg); }
+  75%      { transform: translate(3px, -4px) rotate(0deg); }
+}
+@keyframes kolSallanmasi { 50% { transform: rotate(-16deg); } }
+@keyframes elSallama {
+  from { transform: rotate(-30deg); }
+  to   { transform: rotate(16deg); }
+}
+
 /* Hareket azaltma tercihi olan ziyaretçiler için uzay animasyonlarını kapat */
 @media (prefers-reduced-motion: reduce) {
   .kayan-yildiz, .uydu, .roket-kalkisi { display: none; }
   .halkali-gezegen, .rota-bolumu::before, .alt-bilgi::before { animation: none; }
+  .kart-astronotu, .astronot-kolu,
+  .yayin-karti:hover .astronot-kolu { animation: none; }
 }

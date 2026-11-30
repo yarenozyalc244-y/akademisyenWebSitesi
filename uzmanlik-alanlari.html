@@ -33,6 +33,14 @@
       }
       document.documentElement.setAttribute('data-tema', tema);
     })();
+
+    try {
+      if (localStorage.getItem('dil') === 'en') {
+        document.documentElement.lang = 'en';
+        document.documentElement.classList.add('dil-bekleniyor');
+        setTimeout(function () { document.documentElement.classList.remove('dil-bekleniyor'); }, 1500);
+      }
+    } catch (hata) {}
   </script>
 
   <div class="yukleme-ekrani" aria-hidden="true">
@@ -68,9 +76,12 @@
         <span class="logo-yazi">Gökçen Jurnal<small>Araştırma Görevlisi</small><small>Havacılık ve Uzay Müh.</small></span>
       </a>
       <div class="menu-araclari order-xl-last">
-        <button type="button" class="tema-butonu" aria-label="Karanlık moda geç" title="Karanlık moda geç">
+        <button type="button" class="tema-butonu" data-cevirme aria-label="Karanlık moda geç" title="Karanlık moda geç">
           <i class="bi bi-sun-fill tema-gunes"></i>
           <i class="bi bi-moon-stars-fill tema-ay"></i>
+        </button>
+        <button type="button" class="dil-butonu" data-cevirme aria-label="Switch to English" title="Switch to English" lang="en">
+          <span class="dil-kodu">EN</span>
         </button>
         <button class="navbar-toggler menu-acma-butonu" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç/kapat">
           <span></span><span></span><span></span>
@@ -290,6 +301,7 @@
   <button type="button" class="yukari-cik-butonu" aria-label="Sayfanın başına dön"><i class="bi bi-arrow-up"></i></button>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/ceviri.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>

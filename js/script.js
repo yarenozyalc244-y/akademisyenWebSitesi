@@ -400,6 +400,18 @@ const SAYFA_ADLARI = {
   'iletisim.html': 'İletişim'
 };
 
+function ingilizceMi() {
+  return document.documentElement.lang === 'en';
+}
+
+function ceviriVarsa(metin) {
+  return typeof cevir === 'function' ? cevir(metin) : metin;
+}
+
+function sayfaAdiniAl(adres) {
+  return ceviriVarsa(SAYFA_ADLARI[adres] || '');
+}
+
 function sayfaGecisleriniBaslat() {
   const perde = document.querySelector('.gecis-perdesi');
   if (!perde) return;
@@ -412,7 +424,8 @@ function sayfaGecisleriniBaslat() {
     if (acilisEkrani) acilisEkrani.classList.add('kapandi', 'aninda');
 
     const buSayfa = window.location.pathname.split('/').pop() || 'index.html';
-    yazi.textContent = (SAYFA_ADLARI[buSayfa] || '') + ' — iniş yapıldı';
+    const sayfaAdi = sayfaAdiniAl(buSayfa);
+    yazi.textContent = ingilizceMi() ? sayfaAdi + ' — landed' : sayfaAdi + ' — iniş yapıldı';
 
     requestAnimationFrame(function () { perde.classList.add('giris'); });
 
@@ -438,7 +451,8 @@ function sayfaGecisleriniBaslat() {
         olay.ctrlKey || olay.metaKey || olay.shiftKey || olay.button !== 0) return;
 
     olay.preventDefault();
-    yazi.textContent = SAYFA_ADLARI[adres] + ' sayfasına uçuluyor…';
+    const hedefAdi = sayfaAdiniAl(adres);
+    yazi.textContent = ingilizceMi() ? 'Flying to ' + hedefAdi + '…' : hedefAdi + ' sayfasına uçuluyor…';
     perde.classList.remove('giris');
     perde.classList.add('cikis');
     try { sessionStorage.setItem('ucusGecisi', '1'); } catch (hata) {}
@@ -561,7 +575,7 @@ function temaDegistiriciyiBaslat() {
 
   function dugmeyiGuncelle() {
     const koyuMu = kok.getAttribute('data-tema') === 'koyu';
-    const yazi = koyuMu ? 'Aydınlık moda geç' : 'Karanlık moda geç';
+    const yazi = ceviriVarsa(koyuMu ? 'Aydınlık moda geç' : 'Karanlık moda geç');
     buton.setAttribute('aria-label', yazi);
     buton.setAttribute('title', yazi);
   }
@@ -601,6 +615,8 @@ function temaDegistiriciyiBaslat() {
       if (!kayitli) { kok.setAttribute('data-tema', olay.matches ? 'koyu' : 'acik'); dugmeyiGuncelle(); }
     });
   }
+
+  document.addEventListener('dil-degisti', dugmeyiGuncelle);
 
   dugmeyiGuncelle();
 }
@@ -644,6 +660,28 @@ const GEZEGEN_SVG =
     '<path d="M6.3 66.2 A46 12 -18 0 0 93.7 37.8" fill="none" stroke="#dbeafe" stroke-width="3"/>' +
   '</svg>';
 
+const ASTRONOT_SVG =
+  '<svg viewBox="0 0 64 72">' +
+    '<rect x="15" y="24" width="34" height="24" rx="6" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>' +
+    '<rect x="21" y="46" width="9" height="15" rx="4.5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>' +
+    '<rect x="34" y="46" width="9" height="15" rx="4.5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>' +
+    '<rect x="20" y="57" width="11" height="6" rx="3" fill="#64748b"/>' +
+    '<rect x="33" y="57" width="11" height="6" rx="3" fill="#64748b"/>' +
+    '<rect x="9" y="30" width="9" height="17" rx="4.5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" transform="rotate(18 13.5 32)"/>' +
+    '<g class="astronot-kolu">' +
+      '<rect x="45" y="15" width="9" height="19" rx="4.5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>' +
+      '<circle cx="49.5" cy="14.5" r="4.2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>' +
+    '</g>' +
+    '<rect x="17" y="28" width="30" height="22" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>' +
+    '<rect x="26" y="34" width="12" height="8" rx="2" fill="#3b82f6"/>' +
+    '<circle cx="29" cy="38" r="1.4" fill="#fbbf24"/>' +
+    '<circle cx="35" cy="38" r="1.4" fill="#f87171"/>' +
+    '<circle cx="32" cy="17" r="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>' +
+    '<rect x="21" y="10" width="22" height="14" rx="7" fill="#1e3a8a"/>' +
+    '<rect x="23" y="12" width="13" height="7" rx="3.5" fill="#3b82f6" opacity=".55"/>' +
+    '<path d="M25.5 14.5 Q28 12.6 31 13.2" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>' +
+  '</svg>';
+
 function uzayOgesi(sinif, icerik) {
   const oge = document.createElement('div');
   oge.className = sinif;
@@ -677,12 +715,22 @@ function uzayTemasiniEkle() {
   });
 }
 
+function astronotlariEkle() {
+  document.querySelectorAll('.astronotlu-kartlar .yayin-karti').forEach(function (kart, sira) {
+    const astronot = uzayOgesi('kart-astronotu', ASTRONOT_SVG);
+    astronot.style.animationDelay = (-sira * 1.3) + 's';
+    astronot.querySelector('.astronot-kolu').style.animationDelay = (-sira * 0.7) + 's';
+    kart.appendChild(astronot);
+  });
+}
+
 
 /* ---------------------------------------------------------------------
    HEPSİNİ BAŞLAT
    --------------------------------------------------------------------- */
 function sablonaOzelBaslat() {
   uzayTemasiniEkle();
+  astronotlariEkle();
   temaDegistiriciyiBaslat();
   mobilMenuyuDuzenle();
   ucakImleciniBaslat();
