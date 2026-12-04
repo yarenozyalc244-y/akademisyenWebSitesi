@@ -338,7 +338,7 @@ svg use { pointer-events: none; }
 .rota-duragi .rota-yili { font-size: 18px; font-weight: 700; }
 .rota-duragi .rota-detayi { font-size: 14px; font-weight: 400; }
 .rota-duragi.ulasildi .rota-yili { fill: var(--acik-gok); }
-/* "Şu an" durağı: devam eden doktorayı göstermek için nabız gibi atan halka */
+/* "Bugün" durağı: süren çalışmaları göstermek için nabız gibi atan halka */
 .rota-simdi circle { animation: rotaNabzi 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes rotaNabzi {
   0%, 100% { stroke-width: 3; stroke-opacity: 1; }
@@ -1130,6 +1130,15 @@ html.dil-bekleniyor body { visibility: hidden; }
 [data-tema="koyu"] .afis-ucagi,
 [data-tema="koyu"] .hat-ucagi,
 [data-tema="koyu"] .pist-ucagi { color: var(--acik-gok); }
+/* Karşılama alanındaki uçaklar koyu gökyüzünde parlamasın diye griye çekilir */
+[data-tema="koyu"] .formasyon-ucagi svg,
+[data-tema="koyu"] .yorungedeki-ucak svg,
+[data-tema="koyu"] .tiklama-ucagi svg { color: #a3adbd; }
+[data-tema="koyu"] .uzak-ucak { color: rgba(163, 173, 189, 0.45); }
+[data-tema="koyu"] .karsilama-alani .duman { background: linear-gradient(90deg, transparent, rgba(163, 173, 189, 0.55)); }
+[data-tema="koyu"] .karsilama-alani .kanat-ust .duman { background: linear-gradient(90deg, transparent, rgba(150, 165, 190, 0.55)); }
+[data-tema="koyu"] .karsilama-alani .kanat-alt .duman { background: linear-gradient(90deg, transparent, rgba(135, 155, 190, 0.55)); }
+[data-tema="koyu"] .yorungedeki-ucak::before { background: conic-gradient(from 0deg, transparent 0deg 250deg, rgba(163, 173, 189, 0.6) 360deg); }
 
 [data-tema="koyu"] .form-alani,
 [data-tema="koyu"] .yayin-arama-kutusu { background-color: #0a1730; border-color: #22406f; color: var(--baslik-rengi); }

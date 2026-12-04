@@ -37,7 +37,6 @@ const CEVIRILER = {
   'Havacılık ve Uzay Müh.': 'Aerospace Eng.',
   'Arş. Gör. Gökçen Jurnal': 'Res. Asst. Gökçen Jurnal',
 
-  'Gökyüzüne tıklayın, bir uçak kalksın!': 'Click the sky to launch a plane!',
   'Arş. Gör. Gökçen Jurnal profil fotoğrafı': 'Profile photo of Res. Asst. Gökçen Jurnal',
   'Havacılık ve Uzay Mühendisliği Bölümü': 'Department of Aerospace Engineering',
   'Merhaba, ben': "Hi, I'm",
@@ -51,16 +50,16 @@ const CEVIRILER = {
   'Bildiri': 'Conference Paper',
   'Proje': 'Project',
   'Kariyer Rotam': 'My Career Route',
-  'Kariyer rotası: 2017–2021 lisans, 2021–2024 yüksek lisans, 2022\'den bu yana araştırma görevlisi, 2024\'ten bu yana doktora; 2026 itibarıyla doktora devam ediyor':
-    "Career route: 2017–2021 bachelor's degree, 2021–2024 master's degree, research assistant since 2022, PhD since 2024; PhD ongoing as of 2026",
+  'Kariyer rotası: 2017–2021 lisans, 2021–2024 yüksek lisans, 2022\'den bu yana araştırma görevlisi, 2024\'ten bu yana doktora; bugün araştırma ve projeler sürüyor':
+    "Career route: 2017–2021 bachelor's degree, 2021–2024 master's degree, research assistant since 2022, PhD since 2024; research and projects ongoing today",
   'Lisans · Samsun Üniversitesi': "Bachelor's · Samsun University",
   'Yüksek Lisans · İTÜ': "Master's · ITU",
   '2022 – Günümüz': '2022 – Present',
   '2024 – Devam ediyor': '2024 – Ongoing',
   '2024 – Devam Ediyor': '2024 – Ongoing',
   'Doktora · İTÜ': 'PhD · ITU',
-  '2026 · Şu an': '2026 · Now',
-  'Doktora sürüyor': 'PhD in progress',
+  'Bugün': 'Today',
+  'Araştırma ve projeler sürüyor': 'Research and projects ongoing',
 
   'Hakkımda': 'About Me',
   'Akademik Görevler': 'Academic Positions',
